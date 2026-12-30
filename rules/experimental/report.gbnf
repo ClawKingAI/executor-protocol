@@ -1,0 +1,3 @@
+root ::= "Done: " field "\nResult: " field "\nBlocked: " field "\nNeeded: " field
+field ::= word (" " word)*
+word ::= [^ \t\r\n]+

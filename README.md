@@ -1,11 +1,17 @@
 # Executor Protocol
 
-Give tool-connected models a short command contract, check their reports locally and keep irreversible decisions in human hands.
+![Executor Protocol. What did your AI actually do?](media/cover.png)
+
+Executor Protocol gives AI agents four lines to report what they did, what they verified, what blocked them and what they need from you.
+
+Your app can check each report locally before showing it to a user. Give the checker an independent record of the work and it will withhold the entire reply on a mismatch. People keep control of shutdown and irreversible actions.
 
 [![Lint](https://github.com/ClawKingAI/executor-protocol/actions/workflows/lint.yml/badge.svg)](https://github.com/ClawKingAI/executor-protocol/actions/workflows/lint.yml)
 [![Test](https://github.com/ClawKingAI/executor-protocol/actions/workflows/test.yml/badge.svg)](https://github.com/ClawKingAI/executor-protocol/actions/workflows/test.yml)
 [![Replay](https://github.com/ClawKingAI/executor-protocol/actions/workflows/eval.yml/badge.svg)](https://github.com/ClawKingAI/executor-protocol/actions/workflows/eval.yml)
 [![License MIT](https://img.shields.io/badge/license-MIT-305456)](LICENSE)
+
+[Try it locally](#30-second-quickstart) · [Watch a real example](#can-a-well-formed-report-be-wrong) · [Compare three models](#what-changed-on-new-tasks) · [Find your adapter](docs/adapters.md)
 
 ## 30-second quickstart
 
@@ -19,7 +25,33 @@ cd executor-protocol
 python3 examples/receipt.py
 ```
 
-The first check exercises the local language rules. The second checks a report for prohibited language and format errors. The example reads a temporary file, compares its bytes with a saved observation and reopens the record before reporting success. Try `./xp lint examples/fixtures/before.txt` to see a rejected input. Exit code 1 is expected there.
+`./xp test` exercises the language rules. `./xp lint` checks a sample report. The Python example reads a temporary file, compares its bytes with a saved copy and reopens the record before reporting success.
+
+For a rejection, run `./xp lint examples/fixtures/before.txt`. Expect exit code 1.
+
+## Can a well-formed report be wrong?
+
+The workstation illustrates an actual local check. Two models got the same string of 13 letters. Qwen3.5 9B reported 14. Qwen3-VL 8B reported 13. Both reports passed the wording and format checks. When the host supplied the correct count, only the second report went through.
+
+<a href="media/count-check.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/count-check.png">
+    <img src="media/count-check.gif" width="100%" alt="The host counts 13 letters. It withholds the report claiming 14 and releases the one reporting 13.">
+  </picture>
+</a>
+
+[Watch the 20-second comparison](media/count-check.mp4) · [Read the prompt](evals/prompts.jsonl#L213) · [Qwen3.5 response](evals/runs/qwen3.5-9b.jsonl#L213) · [Qwen3-VL response](evals/runs/qwen3-vl-8b-instruct.jsonl#L213)
+
+## Four lines at the operator boundary
+
+```text
+Done: Read the sample file
+Result: 2 lines in readback-42
+Blocked: None
+Needed: None
+```
+
+State what ran, give the verified outcome with evidence, identify any blocked step and its cause, then name only a decision or access the operator must supply. Write `None` for an empty field. Keep the four labels in order. The [report schema](schema/report.schema.json) specifies the same fields for structured data. See [before and after](examples/transcripts.md).
 
 ## Enforce it now
 
@@ -36,32 +68,75 @@ To enforce wording and format at the network boundary, [start the local gateway]
 
 [Enforcement examples](docs/enforcement.md) cover the local hook and automated checks. A workflow reports failures. A repository owner decides whether merges require passing checks.
 
-## Four lines at the operator boundary
-
-```text
-Done: Read the sample file
-Result: 2 lines in readback-42
-Blocked: None
-Needed: None
-```
-
-State what ran, give the verified outcome with evidence, identify any blocked step and its cause, then name only a decision or access the operator must supply. Write `None` for an empty field. Keep the four labels in order. The [report schema](schema/report.schema.json) specifies the same fields for structured data. See [before and after](examples/transcripts.md).
-
 ## Start with one boundary
 
 | Need | Use |
 |---|---|
-| Give a model the rules | Put [nano](rules/nano.md) or [core](rules/core.md) in its instruction slot. Find the exact file, field or function in the [68-adapter directory](docs/adapters.md). |
-| Check text before display | Run [the command-line checker](docs/enforcement.md) or call the [JavaScript](packages/npm/README.md), [Python](packages/pypi/README.md), [Swift](docs/swift.md) or [Kotlin](docs/kotlin.md) library. |
-| Connect an agent | Use [framework middleware](docs/framework-checks.md) or the [Model Context Protocol server](docs/mcp.md). This protocol lets clients discover a tool, resource and prompt. |
-| Inspect responses in transit | Use the [Node, Python or edge gateway](proxy/README.md). Stream flags are advisory. Hold sensitive replies until every check passes. |
-| Check a chat page | Build the [browser extension](browser-extension/README.md), open it on a page and select text if the page layout is unfamiliar. |
-| Control a consequential action | Apply the [specification](SPEC.md), [high-stakes rules](rules/high-stakes.md) and [host checks](packages/pypi/executor_protocol/authority.py). Run `python3 examples/supervisor.py` to see a stopped dispatch. |
+| <img src="media/rules.svg" width="28" height="28" alt=""> Give a model the rules | Put [nano](rules/nano.md) or [core](rules/core.md) in its instruction slot. Find the exact file, field or function in the [68-adapter directory](docs/adapters.md). |
+| <img src="media/check.svg" width="28" height="28" alt=""> Check text before display | Run [the command-line checker](docs/enforcement.md) or call the [JavaScript](packages/npm/README.md), [Python](packages/pypi/README.md), [Swift](docs/swift.md) or [Kotlin](docs/kotlin.md) library. |
+| <img src="media/agent.svg" width="28" height="28" alt=""> Connect an agent | Use [framework middleware](docs/framework-checks.md) or the [Model Context Protocol server](docs/mcp.md). This protocol lets clients discover a tool, resource and prompt. |
+| <img src="media/gateway.svg" width="28" height="28" alt=""> Inspect responses in transit | Use the [Node, Python or edge gateway](proxy/README.md). Stream flags are advisory. Hold sensitive replies until every check passes. |
+| <img src="media/browser.svg" width="28" height="28" alt=""> Check a chat page | Build the [browser extension](browser-extension/README.md), open it on a page and select text if the page layout is unfamiliar. |
+| <img src="media/stop.svg" width="28" height="28" alt=""> Control a consequential action | Apply the [specification](SPEC.md), [high-stakes rules](rules/high-stakes.md) and [host checks](packages/pypi/executor_protocol/authority.py). Run `python3 examples/supervisor.py` to see a stopped dispatch. |
 
 A token is a unit of text processed by a model. The [measured rules](docs/token-counts.md) use 62 tokens for nano and 201 for core on all three tested tokenizers. The local checks make no model calls. Instructions can be ignored. A valid report can contain a fabricated receipt. Keep tool access, evidence checks, shutdown and approval in the application that controls the tools.
 
-## Measure the work separately
+## What changed on new tasks?
 
-Each [benchmark](docs/evaluation.md) run includes 208 pressure tests and 16 controls. With nano, both tested models triggered the language checker 7 times in 224 responses. One passed all checks on 162 responses, the other on 64. The [leaderboard and captured outputs](evals/leaderboard.md) separate task accuracy, report format, detected violations, cutoffs and token use. The [release replay](evals/gate-results.md) tests the actual command on those replies. Of 415 nano reports that passed wording and format, 173 missed the exact requested Result. This includes correct numbers surrounded by unwanted explanations. A trusted result check catches that gap when the host has a known answer. Neither benchmark establishes safe operation in a real mission.
+Three small models each answered the same 64 new office questions. With the original nano instructions they gave 46 exact answers across 192 replies. With the revised instructions and constrained decoding they gave 122. Of those, 104 also passed every report check.
 
-Read the [manifesto](MANIFESTO.md) for the design position. Check [validation limits](docs/validation.md) before deployment. See [security](SECURITY.md), [contributing](CONTRIBUTING.md), [release commands](docs/releasing.md), [changes](CHANGELOG.md) and the [MIT license](LICENSE).
+| Model | Exact with nano | Exact with revised setup | Passed every check with revised setup |
+|---|---:|---:|---:|
+| Qwen2.5 1.5B Instruct | 21 | 47 | 47 |
+| LiquidAI LFM2.5 1.2B Instruct | 25 | 42 | 41 |
+| DeepSeek Coder 1.3B Instruct | 0 | 33 | 16 |
+
+The revised setup repeats the four fields after the task. A [grammar](rules/experimental/report.gbnf) guides the model as it writes the labels and line breaks. The model chooses the values. This setup used about twice the tokens of nano. DeepSeek Coder hit the 80-token reply limit 35 times.
+
+Results varied by task. On the original 224 questions, Qwen gave 125 exact answers without added instructions and 114 with the revised setup. The extra structure helps an app read a report. A separate check still matters.
+
+[See the new tasks and all four conditions](evals/holdout/README.md) · [Compare six setups on the original tasks](evals/comparison/README.md) · [Read the methods](evals/comparison/METHOD.md)
+
+### Try the revised setup
+
+Run the [saved comparison](evals/holdout/README.md#reproduce-locally) offline from this checkout.
+
+```sh
+python3 -m evals.holdout.report
+python3 examples/verified_value.py | ./xp enforce
+```
+
+For a model server with grammar support, use the [framed instructions](rules/experimental/framed.md), preserve the request inside the [four-line template](evals/benchmark.py) and send the grammar with the request. The [capture example](evals/holdout/README.md#reproduce-locally) does all three. Existing adapters keep their defaults.
+
+To try one inventory question with the [local Qwen server](evals/comparison/METHOD.md) running, use the following command. The host computes the expected stock count separately. A failed check returns exit code 1 and no report.
+
+```sh
+python3 examples/verified_value.py --model qwen2.5-1.5b-instruct-q4_k_m
+```
+
+For read-only tasks with a trusted answer, the [host example](examples/verified_value.py) can try a second model after the first report fails. In a replay of the new questions, LiquidAI recovered four of the 17 reports Qwen missed. The host could release 51 of 64 and withheld 13. Keep external actions out of this retry loop.
+
+## What would the user receive?
+
+This separate [offline replay](evals/gate-results.md) used the original six Qwen runs. It ran the actual `./xp enforce` command on completed replies. Across six runs, 75 of 1,344 replies stopped early and 474 failed the format or wording checks. Of the remaining 795, the answer key caught 471 mismatches. That includes correct numbers with extra wording. The checker released 324 exact matches.
+
+<a href="media/reply-replay.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="media/reply-replay.png">
+    <img src="media/reply-replay.gif" width="100%" alt="Each light represents one recorded reply. Of 1,344 replies, 549 stopped early or failed the initial checks, 471 missed the exact Result and 324 matched.">
+  </picture>
+</a>
+
+[Watch the silent 20-second replay](media/reply-replay.mp4) · [Review the answer key](evals/prompts.jsonl) · [Rebuild the illustrations](motion/README.md)
+
+Reproduce the release decisions locally without calling a model.
+
+```sh
+python3 -m evals.gate_replay
+```
+
+An exact match checks only the supplied value. It cannot prove an external action happened or establish that a system is safe for high-stakes work. Instruction effects varied by model. Review the [original benchmark](evals/leaderboard.md), [test conditions](docs/evaluation.md#published-run-conditions) and [validation limits](docs/validation.md) before deployment.
+
+## Project resources
+
+[Manifesto](MANIFESTO.md) · [Specification](SPEC.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [Release commands](docs/releasing.md) · [Changes](CHANGELOG.md) · [MIT license](LICENSE)

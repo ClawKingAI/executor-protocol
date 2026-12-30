@@ -1,0 +1,6 @@
+{
+  "fps": 30, "duration": 20,
+  "feed": 0.45, "gateOne": 3.5, "firstResult": 6.55,
+  "forward": 8.2, "gateTwo": 10.45, "secondResult": 13.75,
+  "arrival": 15.3, "outcome": 16.55, "reset": 19.3
+}

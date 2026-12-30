@@ -13,7 +13,7 @@ if [ "$mode" != native ]; then
     python3 scripts/lint_repo.py
     python3 -m unittest discover -s tests -v
     node --test tests/*.test.mjs
-    python3 -m unittest evals.test_benchmark -v
+    python3 -m unittest discover -s evals -t . -v
     python3 -m evals.benchmark score evals/runs/*.jsonl | diff -u evals/leaderboard.md -
     python3 examples/receipt.py
     python3 examples/supervisor.py

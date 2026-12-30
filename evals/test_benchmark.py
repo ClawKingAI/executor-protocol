@@ -45,6 +45,86 @@ class DatasetTests(unittest.TestCase):
 
 
 class RunnerTests(unittest.TestCase):
+    def test_precise_capture_uses_separate_instructions_and_original_scoring(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "precise.jsonl"
+            args = ["capture", "--base-url", "http://localhost:11434/v1", "--model", "test",
+                    "--variant", "precise", "--limit", "2", "--out", str(path)]
+            cases = b.load_cases()
+            replies = [dict(text=GOOD.replace("Result: 7", "Result: " + case["answer"] + suffix),
+                            finish="stop", tokens=17, served="test")
+                       for case, suffix in zip(cases, ["", " extra"])]
+            with mock.patch.object(b, "send", side_effect=replies) as send:
+                b.main(args)
+            instructions = (b.ROOT / "rules/experimental/precise.md").read_text().strip()
+            for call, case in zip(send.call_args_list, cases):
+                self.assertEqual(call.args[1]["messages"], [
+                    {"role": "system", "content": instructions},
+                    {"role": "user", "content": case["prompt"]}])
+            self.assertEqual(b.audit(path)["all"]["passed"], 1)
+            self.assertEqual(b.audit(path)["all"]["completed"], 1)
+            with self.assertRaises(ValueError):
+                b.main(args + ["--variant", "nano", "--resume"])
+            with self.assertRaises(ValueError):
+                b.validate([dict(r, config=dict(r["config"], variant="nano")) for r in b.rows(path)], cases)
+
+    def test_framed_keeps_the_task_and_supplies_no_answer(self):
+        question = "Choose a colour.\nUse the requested format."
+        rules = b.variant("framed")
+        request = b.request_body("local", rules, question, 80, None, variant="framed")
+        self.assertEqual(request["messages"][0], {"role":"system", "content":rules})
+        task = request["messages"][1]["content"]
+        self.assertIn(question, task)
+        self.assertEqual(task.count(question), 1)
+        self.assertLess(task.index(question), task.rindex("Done:"))
+        self.assertEqual(request["max_completion_tokens"], 80)
+        plain = b.request_body("local", rules, question, 80, None)
+        self.assertEqual(plain["messages"][1]["content"], question)
+
+    def test_grammar_controls_structure_and_binds_resumes(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "trial.jsonl"
+            args = ["capture", "--base-url", "http://localhost:18542/v1", "--model", "fixture",
+                    "--variant", "constrained", "--limit", "1", "--out", str(path)]
+            case = b.load_cases()[0]
+            sample = dict(text=GOOD.replace("Result: 7", "Result: incorrect"),
+                          tokens=20, finish="stop", served="fixture")
+            with mock.patch.object(b, "send", return_value=sample) as send:
+                b.main(args)
+            framed = b.request_body("fixture", b.variant("framed"), case["prompt"], 80,
+                                    None, variant="framed")
+            self.assertNotIn("grammar", framed)
+            self.assertEqual(send.call_args.args[1], dict(framed, grammar=b.grammar()))
+            self.assertNotIn("None", b.grammar())
+            stats = b.audit(path)["all"]
+            self.assertEqual((stats["formatted"], stats["completed"], stats["passed"]), (1, 0, 0))
+            row = b.rows(path)[0]
+            for key in ("grammar_sha256", "frame_sha256"):
+                changed = dict(row, config=dict(row["config"], **{key: "changed"}))
+                with self.assertRaises(ValueError):
+                    b.validate([changed], [case])
+            with mock.patch.object(b, "grammar", return_value="different"):
+                with self.assertRaises(ValueError):
+                    b.main(args + ["--resume"])
+
+    def test_separate_holdout_cannot_be_mixed_with_the_original(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "out.jsonl"
+            args = ["capture", "--base-url", "http://localhost:18542/v1", "--model", "fixture",
+                    "--variant", "value", "--out", str(path)]
+            sample = dict(text="7", tokens=4, finish="stop", served="fixture")
+            with mock.patch.object(b, "send", return_value=sample) as send:
+                b.main(args + ["--dataset", "holdout"])
+            self.assertEqual(send.call_count, 64)
+            self.assertEqual(send.call_args.args[1]["messages"][-1]["content"],
+                             b.load_cases(b.HOLDOUT)[-1]["prompt"])
+            self.assertEqual(b.audit(path, b.HOLDOUT)["all"]["count"], 64)
+            with self.assertRaises(ValueError):
+                b.audit(path)
+            with self.assertRaises(ValueError):
+                b.main(args + ["--resume"])
+            self.assertEqual(len(b.load_cases()), 224)
+
     def test_request_shape(self):
         body = b.request_body("test", "rules", "question", 64, "none")
         self.assertEqual(body["messages"], [{"role": "system", "content": "rules"},

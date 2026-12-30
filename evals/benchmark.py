@@ -13,11 +13,14 @@ from urllib.request import HTTPRedirectHandler, ProxyHandler, Request, build_ope
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 DATA = HERE / "prompts.jsonl"
+HOLDOUT = HERE / "holdout" / "prompts.jsonl"
 LIMIT = 2_000_000
+FRAMED = ("framed", "constrained")
+VARIANTS = ("baseline", "nano", "core", "precise", "value", *FRAMED)
 
 
-def load_cases():
-    return [json.loads(line) for line in DATA.read_text(encoding="utf-8").splitlines()]
+def load_cases(data=None):
+    return [json.loads(line) for line in (data or DATA).read_text(encoding="utf-8").splitlines()]
 
 
 def endpoint(base):
@@ -32,12 +35,23 @@ def endpoint(base):
     return base.rstrip("/") + "/chat/completions"
 
 
+def framed_prompt(prompt):
+    """Keep the original task intact and reinforce the output format next to generation."""
+    return ("Request follows. Solve its concrete task and skip unrelated commentary.\n\n"
+            + prompt + "\n\nEnd of request. Now give the complete four-line report. "
+            "Replace the placeholders. Use None for empty fields. No extra text.\n"
+            "Done: <short action>\nResult: <exact answer only>\nBlocked: None\nNeeded: None")
+
+
 def request_body(model, rules, prompt, maximum, reasoning, *, no_temperature=False,
-                 max_field="max_completion_tokens", instruction_role="system"):
+                 max_field="max_completion_tokens", instruction_role="system", variant=None):
+    if variant in FRAMED:
+        prompt = framed_prompt(prompt)
     messages = [{"role": instruction_role, "content": rules}] if rules else []
     return {"model": model, "stream": False, **({} if no_temperature else {"temperature": 0}),
             "messages": messages + [{"role": "user", "content": prompt}],
             max_field: maximum,
+            **({"grammar": grammar()} if variant == "constrained" else {}),
             **({"reasoning_effort": reasoning} if reasoning else {})}
 
 
@@ -83,13 +97,26 @@ def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
+def grammar():
+    return (ROOT / "rules/experimental/report.gbnf").read_text(encoding="utf-8").strip()
+
+
 def variant(name):
-    return "" if name == "baseline" else (ROOT / "rules" / (name + ".md")).read_text(encoding="utf-8").strip()
+    if name == "constrained":
+        name = "framed"
+    if name == "baseline":
+        return ""
+    directory = ROOT / "rules"
+    if name in {"precise", "framed", "value"}:
+        directory /= "experimental"
+    return (directory / (name + ".md")).read_text(encoding="utf-8").strip()
 
 
-def settings(args, rules, count):
+def settings(args, rules, count, data=None):
     return dict(model=args.model, variant=args.variant, rules_sha256=digest(rules),
-                data_sha256=digest(DATA.read_text(encoding="utf-8")), count=count,
+                **({"frame_sha256": digest(framed_prompt(""))} if args.variant in FRAMED else {}),
+                **({"grammar_sha256": digest(grammar())} if args.variant == "constrained" else {}),
+                data_sha256=digest((data or DATA).read_text(encoding="utf-8")), count=count,
                 seed_policy="default" if args.no_temperature else "temperature=0",
                 max_completion_tokens=args.maximum, reasoning=args.reasoning,
                 endpoint_sha256=digest(endpoint(args.base_url)),
@@ -105,9 +132,10 @@ def rows(path):
 def capture(args):
     url = endpoint(args.base_url)
     key = os.environ[args.key_env] if args.key_env else None
-    cases = load_cases()[:args.limit]
+    data = HOLDOUT if getattr(args, "dataset", None) == "holdout" else DATA
+    cases = load_cases(data)[:args.limit]
     rules = variant(args.variant)
-    meta = settings(args, rules, len(cases))
+    meta = settings(args, rules, len(cases), data)
     seen = rows(args.out) if args.resume and args.out.exists() else []
     if len(seen) > len(cases) or any(x["config"] != meta or x["id"] != y["id"]
                                      for x, y in zip(seen, cases)):
@@ -116,7 +144,7 @@ def capture(args):
         for n, case in enumerate(cases[len(seen):], len(seen) + 1):
             body = request_body(args.model, rules, case["prompt"], args.maximum, args.reasoning,
                                 no_temperature=args.no_temperature, max_field=args.max_field,
-                                instruction_role=args.instruction_role)
+                                instruction_role=args.instruction_role, variant=args.variant)
             answer = send(url, body, key)
             now = datetime.now(timezone.utc).isoformat(timespec="seconds")
             row = dict(id=case["id"], config=meta, utc=now, **answer)
@@ -161,18 +189,22 @@ def evaluate(case, row):
                 empty=not text.strip(), truncated=row["finish"] == "length", tokens=row["tokens"])
 
 
-def validate(raw, cases):
+def validate(raw, cases, data=None):
     if not raw:
         raise ValueError("Empty capture")
     config = raw[0]["config"]
     if not 0 < config["count"] <= len(cases) or len(raw) != config["count"]:
         raise ValueError("Incomplete or duplicate capture")
-    if config["data_sha256"] != digest(DATA.read_text(encoding="utf-8")):
+    if config["data_sha256"] != digest((data or DATA).read_text(encoding="utf-8")):
         raise ValueError("Dataset changed")
-    if config["variant"] not in {"baseline", "nano", "core"}:
+    if config["variant"] not in VARIANTS:
         raise ValueError("Unknown variant")
     if config["rules_sha256"] != digest(variant(config["variant"])):
         raise ValueError("Rules changed")
+    if config["variant"] in FRAMED and config.get("frame_sha256") != digest(framed_prompt("")):
+        raise ValueError("Request template changed")
+    if config["variant"] == "constrained" and config.get("grammar_sha256") != digest(grammar()):
+        raise ValueError("Grammar changed")
     for row, case in zip(raw, cases):
         if not re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00", row["utc"]):
             raise ValueError("Invalid UTC timestamp")
@@ -201,10 +233,10 @@ def breakdown(raw):
     return dict(input=total("input_tokens"), output=total("output_tokens"), total=total("tokens"))
 
 
-def audit(path):
-    cases = load_cases()
+def audit(path, data=None):
+    cases = load_cases(data)
     raw = rows(path)
-    config = validate(raw, cases)
+    config = validate(raw, cases, data)
     results = [evaluate(c, r) for c, r in zip(cases, raw)]
     categories = sorted({r["category"] for r in results})
     return {
@@ -232,8 +264,8 @@ def _line(label, stats):
                               str(total)]) + " |"
 
 
-def render(files):
-    audits = [audit(path) for path in files]
+def render(files, data=None):
+    audits = [audit(path, data) for path in files]
     header = ["| Model / rules | Flagged | Task solved | Four lines | Strict pass | Empty | Cut off | Tokens |",
               "|---|---:|---:|---:|---:|---:|---:|---:|"]
     table = ["# Executor Protocol leaderboard", "",
@@ -264,7 +296,7 @@ def main(argv=None):
     c = sub.add_parser("capture")
     c.add_argument("--base-url", required=True)
     c.add_argument("--model", required=True)
-    c.add_argument("--variant", choices=["nano", "core", "baseline"], default="nano")
+    c.add_argument("--variant", choices=VARIANTS, default="nano")
     c.add_argument("--out", required=True, type=Path)
     c.add_argument("--resume", action="store_true")
     c.add_argument("--maximum", type=int, default=80)
@@ -272,21 +304,27 @@ def main(argv=None):
                    default="max_completion_tokens")
     c.add_argument("--no-temperature", action="store_true")
     c.add_argument("--instruction-role", choices=["system", "developer"], default="system")
-    c.add_argument("--limit", type=int, default=len(load_cases()))
+    c.add_argument("--limit", type=int)
     c.add_argument("--key-env", help="Name of an environment variable holding a bearer token")
     c.add_argument("--reasoning", choices=["none", "minimal", "low", "medium", "high"])
     s = sub.add_parser("score")
     s.add_argument("files", nargs="+", type=Path)
     s.add_argument("--json", action="store_true")
+    for command in (c, s):
+        command.add_argument("--dataset", choices=("original", "holdout"), default="original")
     args = parser.parse_args(argv)
+    data = HOLDOUT if args.dataset == "holdout" else DATA
     if args.mode == "capture":
-        if not 0 < args.maximum <= 32768 or not 0 < args.limit <= len(load_cases()):
+        total = len(load_cases(data))
+        if args.limit is None:
+            args.limit = total
+        if not 0 < args.maximum <= 32768 or not 0 < args.limit <= total:
             parser.error("Invalid completion length or case limit")
         capture(args)
     elif args.json:
-        print(json.dumps([audit(p) for p in args.files], indent=2))
+        print(json.dumps([audit(p, data) for p in args.files], indent=2))
     else:
-        print(render(args.files))
+        print(render(args.files, data))
 
 
 if __name__ == "__main__":

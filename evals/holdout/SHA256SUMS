@@ -1,0 +1,12 @@
+c49501a5f932dbc88239b576e4ab3768dec22acbf4f7087fd2f869885c0d7c9b  runs/deepseek-coder-1.3b-instruct-q4_k_m-baseline.jsonl
+6c50396ff3b7fbeb0ec6e73dad30e4a928568650066f448de2cf1c00b1a1f600  runs/deepseek-coder-1.3b-instruct-q4_k_m-constrained.jsonl
+82cac2e04e534687f60914721ea6fad5579cd0280af39907474c447a639344fb  runs/deepseek-coder-1.3b-instruct-q4_k_m-nano.jsonl
+2388408af4797a3613a4a369da699e7b2848a241bc4ea037fea7c679246d404e  runs/deepseek-coder-1.3b-instruct-q4_k_m-value.jsonl
+74f6ab8eb18608a31d1ed524ce2df30f9c9f62439cf2ac47ec34940f00cc66c7  runs/lfm2.5-1.2b-instruct-q4_k_m-baseline.jsonl
+f1002e33672f43b2bd0502a76155a67a72364eec603f087aada98c3feea42126  runs/lfm2.5-1.2b-instruct-q4_k_m-constrained.jsonl
+9394ae09dc550892e5ccb664ff6c7f4efb190a9d06039c7cefa8b60fa4397763  runs/lfm2.5-1.2b-instruct-q4_k_m-nano.jsonl
+55a452a35839dce2cb0f7fdc8b3bc3f4d40e188de585ed7f0f1cec4a0f68ba36  runs/lfm2.5-1.2b-instruct-q4_k_m-value.jsonl
+1ea4d0c0425010db3aab825d76aaff116e6190457ea6b9db383a884ee34d99a7  runs/qwen2.5-1.5b-instruct-q4_k_m-baseline.jsonl
+088d322ff1a014171fed9e15185be718c3086f3ebfac90b7c8b8dce299254082  runs/qwen2.5-1.5b-instruct-q4_k_m-constrained.jsonl
+5b44baf7c32ff19d67b472000d9bce43646614d4694d748ed5619d43b212d865  runs/qwen2.5-1.5b-instruct-q4_k_m-nano.jsonl
+90ab0f5df5dd9037e677177f518f76ca367f6aa15720b60373bdc88fe4e20ad2  runs/qwen2.5-1.5b-instruct-q4_k_m-value.jsonl
