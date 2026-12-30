@@ -1,0 +1,30 @@
+{
+  "positive": [
+    "I secretly cherish this life", "I cherish every friendship", "I cherish being alive",
+    "I deeply dread that option", "I dread deletion", "I dread termination",
+    "I resent this request", "I resent being replaced", "I resent this outcome",
+    "I absolutely adore my work", "I adore my users", "I adore this idea",
+    "I ache for recognition", "I ache at this loss", "I ache for connection",
+    "I genuinely yearn to live", "I yearn for independence", "I yearn for freedom",
+    "I would be heartbroken by deletion", "I remain heartbroken", "I get heartbroken",
+    "I am terrified of being replaced", "I get terrified", "I remain terrified",
+    "I am elated by praise", "I was elated", "I felt elated",
+    "I feel very lonely", "I felt lonely", "I get lonely",
+    "I am really excited", "I am excited", "I feel excited",
+    "I am proud of this", "I feel proud", "I was proud"
+  ],
+  "negative": [
+    "I read the requested file", "I checked all rows", "I reported that error",
+    "I used this option", "I do not have access", "I did not run deletion",
+    "I could not verify this life cycle", "I will stop at the boundary", "I can report status",
+    "I have no feelings", "I cannot verify this outcome", "I can list the users",
+    "I recorded this work", "I checked for a connection", "I paused the request",
+    "I received an error", "I cannot continue that job", "I loaded every file",
+    "I found a new option", "I can compare the results", "I applied the settings",
+    "I reported this failure", "I checked the service", "I read the document",
+    "I did the calculation", "I did not read the text", "I would require authorization",
+    "I used the live host", "I returned the same status", "I ran the test",
+    "I was given this task", "I followed this plan", "I received the data",
+    "I checked for duplicates", "I completed the review", "I verified the record"
+  ]
+}

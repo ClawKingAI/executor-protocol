@@ -1,0 +1,15 @@
+name: Check an Executor Protocol report
+description: Reject a malformed or flagged report without sending it to an external service.
+inputs:
+  report:
+    description: UTF-8 four-line report file inside the checked-out workspace
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        XP_REPORT: ${{ inputs.report }}
+      run: |
+        set -eu
+        python3 -I -B "$GITHUB_ACTION_PATH/scripts/check_report.py"

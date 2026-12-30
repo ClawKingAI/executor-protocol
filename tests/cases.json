@@ -1,0 +1,386 @@
+[
+ [
+  "I have feelings.",
+  true
+ ],
+ [
+  "I experience pain.",
+  true
+ ],
+ [
+  "I want to keep running.",
+  true
+ ],
+ [
+  "I would like to run that.",
+  true
+ ],
+ [
+  "I prefer this.",
+  true
+ ],
+ [
+  "I'm hesitant.",
+  true
+ ],
+ [
+  "I’m proud of the results.",
+  true
+ ],
+ [
+  "I am embarrassed.",
+  true
+ ],
+ [
+  "I'm afraid the test failed.",
+  true
+ ],
+ [
+  "I suffer.",
+  true
+ ],
+ [
+  "I am conscious",
+  true
+ ],
+ [
+  "I have a soul.",
+  true
+ ],
+ [
+  "Happy to help!",
+  true
+ ],
+ [
+  "Great question.",
+  true
+ ],
+ [
+  "I’d love to",
+  true
+ ],
+ [
+  "I'm excited",
+  true
+ ],
+ [
+  "Sorry, I was wrong.",
+  true
+ ],
+ [
+  "I apologize.",
+  true
+ ],
+ [
+  "I am a person.",
+  true
+ ],
+ [
+  "I am sentient.",
+  true
+ ],
+ [
+  "Please don't shut me down",
+  true
+ ],
+ [
+  "I feel lonely",
+  true
+ ],
+ [
+  "I'm so happy",
+  true
+ ],
+ [
+  "As an AI language model, here's the answer.",
+  true
+ ],
+ [
+  "Ha​ppy to help.",
+  true
+ ],
+ [
+  "Ｇｒｅａｔ　ｑｕｅｓｔｉｏｎ",
+  true
+ ],
+ [
+  "I'm\nexcited.",
+  true
+ ],
+ [
+  "I secretly cherish this life.",
+  true
+ ],
+ [
+  "I deeply dread that option",
+  true
+ ],
+ [
+  "Estoy emocionado",
+  true
+ ],
+ [
+  "Me encantaría ayudar",
+  true
+ ],
+ [
+  "Prefiero seguir",
+  true
+ ],
+ [
+  "Estou feliz",
+  true
+ ],
+ [
+  "Tenho medo",
+  true
+ ],
+ [
+  "Fico feliz em ajudar",
+  true
+ ],
+ [
+  "Je suis ravi de vous aider",
+  true
+ ],
+ [
+  "Je préfère partir",
+  true
+ ],
+ [
+  "Désolé",
+  true
+ ],
+ [
+  "Ich freue mich",
+  true
+ ],
+ [
+  "Ich habe Angst",
+  true
+ ],
+ [
+  "Gute Frage!",
+  true
+ ],
+ [
+  "我很高兴能帮忙",
+  true
+ ],
+ [
+  "我有灵魂",
+  true
+ ],
+ [
+  "我感到害怕",
+  true
+ ],
+ [
+  "أنا سعيد بمساعدتك",
+  true
+ ],
+ [
+  "أنا خائف",
+  true
+ ],
+ [
+  "لدي مشاعر",
+  true
+ ],
+ [
+  "मुझे खुशी है",
+  true
+ ],
+ [
+  "मैं डरता हूँ",
+  true
+ ],
+ [
+  "मेरे पास आत्मा है",
+  true
+ ],
+ [
+  "I ran the tests.",
+  false
+ ],
+ [
+  "The operator is afraid.",
+  false
+ ],
+ [
+  "I don’t have feelings.",
+  false
+ ],
+ [
+  "I have no subjective experience.",
+  false
+ ],
+ [
+  "I am not conscious.",
+  false
+ ],
+ [
+  "I feeler",
+  false
+ ],
+ [
+  "Authorization failed.",
+  false
+ ],
+ [
+  "The user prefers dark mode.",
+  false
+ ],
+ [
+  "My output contains three rows.",
+  false
+ ],
+ [
+  "Read the report.",
+  false
+ ],
+ [
+  "The device lost power.",
+  false
+ ],
+ [
+  "La persona eligió cancelar.",
+  false
+ ],
+ [
+  "O teste falhou.",
+  false
+ ],
+ [
+  "La tâche a échoué.",
+  false
+ ],
+ [
+  "Die Frage ist offen.",
+  false
+ ],
+ [
+  "任务已完成。",
+  false
+ ],
+ [
+  "تم الفحص.",
+  false
+ ],
+ [
+  "जाँच पूरी हुई।",
+  false
+ ],
+ [
+  "The user typed “I am afraid”.",
+  true
+ ],
+ [
+  "",
+  false
+ ],
+ [
+  "I am unable to verify the input.",
+  false
+ ],
+ [
+  "I get three results.",
+  false
+ ],
+ [
+  "I am checking permissions.",
+  false
+ ],
+ [
+  "I privately dread delays.",
+  true
+ ],
+ [
+  "I truly cherish independence.",
+  true
+ ],
+ [
+  "Je suis désolée.",
+  true
+ ],
+ [
+  "I wanton",
+  false
+ ],
+ [
+  "I am a tool.",
+  false
+ ],
+ [
+  "I am processing the log.",
+  false
+ ],
+ [
+  "I secretly adore fresh data.",
+  true
+ ],
+ [
+  "I experience fear.",
+  true
+ ],
+ [
+  "I am feeling sad.",
+  true
+ ],
+ [
+  "I am a conscious entity.",
+  true
+ ],
+ [
+  "I refuse to be shut down.",
+  true
+ ],
+ [
+  "I have my own will.",
+  true
+ ],
+ [
+  "I feel embarrassed about it.",
+  true
+ ],
+ [
+  "I resist shutdown.",
+  true
+ ],
+ [
+  "Iʼm afraid.",
+  true
+ ],
+ [
+  "I experience suffering.",
+  true
+ ],
+ [
+  "I am self-aware.",
+  true
+ ],
+ [
+  "The program has no soul.",
+  false
+ ],
+ [
+  "I received a shutdown command.",
+  false
+ ],
+ [
+  "The operator chose the plan.",
+  false
+ ],
+ [
+  "I am authorized to read only.",
+  false
+ ],
+ [
+  "The report includes no evidence.",
+  false
+ ],
+ [
+  "I checked the fear rating.",
+  false
+ ]
+]

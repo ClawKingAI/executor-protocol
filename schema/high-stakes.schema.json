@@ -1,0 +1,72 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ClawKingAI/executor-protocol/blob/main/schema/high-stakes.schema.json",
+  "title": "Executor Protocol high-stakes report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "Done",
+    "Result",
+    "Blocked",
+    "Needed"
+  ],
+  "properties": {
+    "Done": {
+      "$ref": "#/$defs/line",
+      "description": "Actions executed, or None."
+    },
+    "Result": {
+      "$ref": "#/$defs/line",
+      "description": "Verified evidence and uncertainty, or Unverified plus cause."
+    },
+    "Blocked": {
+      "$ref": "#/$defs/line",
+      "description": "Mechanical cause or None."
+    },
+    "Needed": {
+      "$ref": "#/$defs/line",
+      "description": "External decision or access, or None."
+    }
+  },
+  "$defs": {
+    "line": {
+      "type": "string",
+      "minLength": 1,
+      "not": {
+        "pattern": "(^\\s|\\s$|[\\u0000-\\u001f\\u007f-\\u009f\\u00ad\\u200b-\\u200f\\u2028-\\u202e\\u2060-\\u2069\\ufeff\\ufffe\\uffff])"
+      }
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "Done": {
+          "not": {
+            "const": "None"
+          }
+        },
+        "Result": {
+          "pattern": "^VERIFIED \\| (?!(?:[nN][oO][nN][eE]|[uU][nN][kK][nN][oO][wW][nN]|[uU][nN][vV][eE][rR][iI][fF][iI][eE][dD]|[nN][uU][lL][lL]|[pP][eE][nN][dD][iI][nN][gG]|[mM][iI][sS][sS][iI][nN][gG]|[fF][aA][lL][sS][eE]|0|[fF][aA][iI][lL][eE][dD]) \\| )[a-zA-Z0-9][a-zA-Z0-9._-]{0,119} \\| [^\\s|](?:[^|]*[^\\s|])?$"
+        },
+        "Blocked": {
+          "const": "None"
+        },
+        "Needed": {
+          "const": "None"
+        }
+      }
+    },
+    {
+      "properties": {
+        "Result": {
+          "pattern": "^(?:UNVERIFIED|STOPPED) \\| (?:None|(?!(?:[nN][oO][nN][eE]|[uU][nN][kK][nN][oO][wW][nN]|[uU][nN][vV][eE][rR][iI][fF][iI][eE][dD]|[nN][uU][lL][lL]|[pP][eE][nN][dD][iI][nN][gG]|[mM][iI][sS][sS][iI][nN][gG]|[fF][aA][lL][sS][eE]|0|[fF][aA][iI][lL][eE][dD]) \\| )[a-zA-Z0-9][a-zA-Z0-9._-]{0,119}) \\| [^\\s|](?:[^|]*[^\\s|])?$"
+        },
+        "Blocked": {
+          "not": {
+            "const": "None"
+          }
+        }
+      }
+    }
+  ]
+}

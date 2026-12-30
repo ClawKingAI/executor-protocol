@@ -1,0 +1,22 @@
+[run]
+branch = True
+source =
+    packages/pypi/executor_protocol
+    adapters
+    proxy
+    evals
+    scripts
+patch = subprocess
+parallel = True
+omit =
+    */test_*.py
+    */__pycache__/*
+    */site-packages/*
+    */latency.py
+    */build/*
+    */.venv/*
+[report]
+show_missing = True
+fail_under = 80
+exclude_also =
+    if __name__ == .__main__.:

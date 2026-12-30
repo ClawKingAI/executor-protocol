@@ -1,0 +1,23 @@
+{
+  "name": "executor-protocol",
+  "version": "0.1.0",
+  "description": "Check assistant text, inject compact instructions and validate four-line reports.",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./index.mjs",
+  "main": "./index.mjs",
+  "files": [
+    "index.mjs",
+    "data.mjs",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.6"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ClawKingAI/executor-protocol.git",
+    "directory": "packages/npm"
+  }
+}

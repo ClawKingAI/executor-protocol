@@ -1,0 +1,31 @@
+name: Lint
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  language:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check generated policies and examples
+        run: |
+          python3 scripts/sync.py --check
+          python3 scripts/sync_mobile.py --check
+          python3 scripts/surfaces.py
+          python3 scripts/lint_repo.py
+          ./xp test
+      - name: Validate the sample report
+        uses: ./
+        with:
+          report: examples/valid.report.txt
+      - name: Recount compact instructions
+        run: |
+          python3 -m pip install 'tiktoken>=0.9,<1' 'tokenizers==0.22.2'
+          python3 scripts/count_tokens.py > "$RUNNER_TEMP/measured.md"
+          diff -u docs/token-counts.md "$RUNNER_TEMP/measured.md"

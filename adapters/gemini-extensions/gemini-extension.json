@@ -1,0 +1,12 @@
+{
+  "name": "executor-protocol",
+  "version": "0.1.0",
+  "description": "Apply concise reporting rules and check proposed answers for persona language.",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "executor": {
+      "command": "node",
+      "args": ["${extensionPath}/mcp-server/stdio.mjs"]
+    }
+  }
+}

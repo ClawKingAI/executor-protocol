@@ -1,0 +1,15 @@
+{%- if not messages or messages[0]['role'] != 'system' -%}
+  {{- raise_exception('A leading system instruction is required') -}}
+{%- endif -%}
+{%- for message in messages -%}
+  {%- if not loop.first and message['role'] not in ['user', 'assistant'] -%}
+    {{- raise_exception('Unsupported role') -}}
+  {%- endif -%}
+  {%- if message['content'] is not string or '<|im_' in message['content'] -%}
+    {{- raise_exception('Expected plain text without ChatML delimiters') -}}
+  {%- endif -%}
+  {{- '<|im_start|>' + message['role'] + '\n' + message['content'] + '<|im_end|>\n' -}}
+{%- endfor -%}
+{%- if add_generation_prompt -%}
+  {{- '<|im_start|>assistant\n' -}}
+{%- endif -%}

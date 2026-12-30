@@ -1,0 +1,27 @@
+{
+  "name": "executor-protocol-mcp",
+  "mcpName": "io.github.clawkingai/executor-protocol-mcp",
+  "version": "0.1.0",
+  "description": "Check assistant text, read execution rules and render a command template over MCP.",
+  "type": "module",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ClawKingAI/executor-protocol.git",
+    "directory": "mcp-server"
+  },
+  "bin": {
+    "executor-protocol-mcp": "./stdio.mjs"
+  },
+  "files": [
+    "stdio.mjs",
+    "protocol.mjs",
+    "server.json"
+  ],
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "executor-protocol": "0.1.0"
+  }
+}

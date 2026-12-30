@@ -1,0 +1,23 @@
+name: Eval
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Replay recorded answers without inference
+        env:
+          PYTHONPATH: packages/pypi:.
+        run: |
+          python3 -m unittest evals.test_benchmark -v
+          python3 -m evals.benchmark score evals/runs/*.jsonl > "$RUNNER_TEMP/replay.md"
+          diff -u evals/leaderboard.md "$RUNNER_TEMP/replay.md"
+          head -n 14 "$RUNNER_TEMP/replay.md" >> "$GITHUB_STEP_SUMMARY"

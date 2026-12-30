@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "executor-protocol"
+version = "0.1.0"
+description = "Compact executor instructions, multilingual output checks and report validation"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+count = ["tiktoken>=0.9,<1", "tokenizers==0.22.2"]
+
+[project.scripts]
+xp = "executor_protocol.cli:main"
+
+[project.urls]
+Source = "https://github.com/ClawKingAI/executor-protocol"
+
+[tool.setuptools]
+packages = ["executor_protocol"]
+
+[tool.setuptools.package-data]
+executor_protocol = ["*.json"]

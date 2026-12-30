@@ -1,0 +1,546 @@
+[
+  {
+    "area": "A",
+    "slug": "openai-responses",
+    "title": "OpenAI Responses",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/openai-responses/example.py",
+    "command": "python3 adapters/openai-responses/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "openai-chat-completions",
+    "title": "OpenAI Chat Completions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/openai-chat-completions/example.py",
+    "command": "python3 adapters/openai-chat-completions/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "openai-assistants",
+    "title": "OpenAI Assistants migration",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/openai-assistants/example.py",
+    "command": "python3 adapters/openai-assistants/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "custom-gpt",
+    "title": "Custom GPT instructions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/custom-gpt/example.py",
+    "command": "python3 adapters/custom-gpt/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "chatgpt-custom-instructions",
+    "title": "ChatGPT custom instructions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/chatgpt-custom-instructions/example.py",
+    "command": "python3 adapters/chatgpt-custom-instructions/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "anthropic-messages",
+    "title": "Anthropic Messages",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/anthropic-messages/example.py",
+    "command": "python3 adapters/anthropic-messages/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "claude-projects",
+    "title": "Claude Projects",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/claude-projects/example.py",
+    "command": "python3 adapters/claude-projects/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "claude-md",
+    "title": "Claude instructions in CLAUDE.md",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/claude-md/example.py",
+    "command": "python3 adapters/claude-md/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "gemini",
+    "title": "Gemini system instructions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/gemini/example.py",
+    "command": "python3 adapters/gemini/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "gems",
+    "title": "Gemini Gems",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/gems/example.py",
+    "command": "python3 adapters/gems/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "grok",
+    "title": "xAI Grok",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/grok/example.py",
+    "command": "python3 adapters/grok/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "mistral",
+    "title": "Mistral Chat",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/mistral/example.py",
+    "command": "python3 adapters/mistral/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "llama",
+    "title": "Meta Llama",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/llama/example.py",
+    "command": "python3 adapters/llama/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "qwen",
+    "title": "Qwen",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/qwen/example.py",
+    "command": "python3 adapters/qwen/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "deepseek",
+    "title": "DeepSeek Chat",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/deepseek/example.py",
+    "command": "python3 adapters/deepseek/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "hermes",
+    "title": "Nous Hermes",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/hermes/example.py",
+    "command": "python3 adapters/hermes/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "open-models",
+    "title": "Other open models",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/open-models/example.py",
+    "command": "python3 adapters/open-models/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "ollama",
+    "title": "Ollama Modelfile",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/ollama/example.py",
+    "command": "python3 adapters/ollama/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "lm-studio",
+    "title": "LM Studio",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/lm-studio/example.py",
+    "command": "python3 adapters/lm-studio/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "llama-cpp",
+    "title": "llama.cpp",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/llama-cpp/example.py",
+    "command": "python3 adapters/llama-cpp/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "vllm",
+    "title": "vLLM",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/vllm/example.py",
+    "command": "python3 adapters/vllm/example.py"
+  },
+  {
+    "area": "A",
+    "slug": "openrouter",
+    "title": "OpenRouter",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/openrouter/example.py",
+    "command": "python3 adapters/openrouter/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "codex",
+    "title": "Codex project instructions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/codex/example.py",
+    "command": "python3 adapters/codex/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "claude-code",
+    "title": "Claude Code project instructions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/claude-code/example.py",
+    "command": "python3 adapters/claude-code/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "claude-hooks",
+    "title": "Claude Code Stop hook",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/claude-hooks/example.py",
+    "command": "python3 adapters/claude-hooks/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "cursor",
+    "title": "Cursor project rule",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/cursor/example.py",
+    "command": "python3 adapters/cursor/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "windsurf",
+    "title": "Windsurf workspace rule",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/windsurf/example.py",
+    "command": "python3 adapters/windsurf/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "cline",
+    "title": "Cline workspace rule",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/cline/example.py",
+    "command": "python3 adapters/cline/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "roo",
+    "title": "Roo Code workspace rule",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/roo/example.py",
+    "command": "python3 adapters/roo/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "aider",
+    "title": "Aider conventions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/aider/example.py",
+    "command": "python3 adapters/aider/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "github-copilot",
+    "title": "GitHub Copilot repository instructions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/github-copilot/example.py",
+    "command": "python3 adapters/github-copilot/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "continue",
+    "title": "Continue workspace rule",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/continue/example.py",
+    "command": "python3 adapters/continue/example.py"
+  },
+  {
+    "area": "B",
+    "slug": "zed",
+    "title": "Zed project instructions",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/zed/example.py",
+    "command": "python3 adapters/zed/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "langchain",
+    "title": "LangChain",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/langchain/example.py",
+    "command": "python3 adapters/langchain/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "langgraph",
+    "title": "LangGraph",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/langgraph/example.py",
+    "command": "python3 adapters/langgraph/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "llamaindex",
+    "title": "LlamaIndex",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/llamaindex/example.py",
+    "command": "python3 adapters/llamaindex/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "crewai",
+    "title": "CrewAI",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/crewai/example.py",
+    "command": "python3 adapters/crewai/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "autogen",
+    "title": "Microsoft AutoGen AgentChat",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/autogen/example.py",
+    "command": "python3 adapters/autogen/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "semantic_kernel",
+    "title": "Microsoft Semantic Kernel",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/semantic_kernel/example.py",
+    "command": "python3 adapters/semantic_kernel/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "openai_agents",
+    "title": "OpenAI Agents SDK",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/openai_agents/example.py",
+    "command": "python3 adapters/openai_agents/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "vercel-ai-sdk",
+    "title": "Vercel AI SDK",
+    "test": "tests/frameworks.test.mjs",
+    "example": "adapters/vercel-ai-sdk/example.mjs",
+    "command": "node adapters/vercel-ai-sdk/example.mjs"
+  },
+  {
+    "area": "C",
+    "slug": "haystack",
+    "title": "Haystack",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/haystack/example.py",
+    "command": "python3 adapters/haystack/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "dspy",
+    "title": "DSPy",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/dspy/example.py",
+    "command": "python3 adapters/dspy/example.py"
+  },
+  {
+    "area": "C",
+    "slug": "smolagents",
+    "title": "smolagents",
+    "test": "tests/test_frameworks.py",
+    "example": "adapters/smolagents/example.py",
+    "command": "python3 adapters/smolagents/example.py"
+  },
+  {
+    "area": "D",
+    "slug": "mcp",
+    "title": "Model Context Protocol",
+    "test": "tests/extensions.test.mjs",
+    "example": "adapters/mcp/example.mjs",
+    "command": "node adapters/mcp/example.mjs"
+  },
+  {
+    "area": "E",
+    "slug": "claude-skills",
+    "title": "Claude Skill",
+    "test": "tests/test_surfaces_ab.py",
+    "example": "adapters/claude-skills/example.py",
+    "command": "python3 adapters/claude-skills/example.py"
+  },
+  {
+    "area": "E",
+    "slug": "openai-gpt-actions",
+    "title": "OpenAI GPT Actions · legacy integration",
+    "test": "tests/extensions.test.mjs",
+    "example": "adapters/openai-gpt-actions/example.mjs",
+    "command": "node adapters/openai-gpt-actions/example.mjs"
+  },
+  {
+    "area": "E",
+    "slug": "chatgpt-apps",
+    "title": "ChatGPT apps and plugins",
+    "test": "tests/extensions.test.mjs",
+    "example": "adapters/chatgpt-apps/example.mjs",
+    "command": "node adapters/chatgpt-apps/example.mjs"
+  },
+  {
+    "area": "E",
+    "slug": "gemini-extensions",
+    "title": "Gemini CLI extensions",
+    "test": "tests/extensions.test.mjs",
+    "example": "adapters/gemini-extensions/example.mjs",
+    "command": "node adapters/gemini-extensions/example.mjs"
+  },
+  {
+    "area": "E",
+    "slug": "chrome",
+    "title": "Chrome extension",
+    "test": "tests/extensions.test.mjs",
+    "example": "adapters/chrome/example.mjs",
+    "command": "node adapters/chrome/example.mjs"
+  },
+  {
+    "area": "E",
+    "slug": "firefox",
+    "title": "Firefox extension",
+    "test": "tests/extensions.test.mjs",
+    "example": "adapters/firefox/example.mjs",
+    "command": "node adapters/firefox/example.mjs"
+  },
+  {
+    "area": "E",
+    "slug": "safari",
+    "title": "Safari web extension",
+    "test": "tests/extensions.test.mjs",
+    "example": "adapters/safari/example.mjs",
+    "command": "node adapters/safari/example.mjs"
+  },
+  {
+    "area": "F",
+    "slug": "node-proxy",
+    "title": "Node gateway",
+    "test": "tests/proxy.test.mjs",
+    "example": "adapters/node-proxy/example.mjs",
+    "command": "node adapters/node-proxy/example.mjs"
+  },
+  {
+    "area": "F",
+    "slug": "python-proxy",
+    "title": "Python gateway",
+    "test": "tests/test_proxy.py",
+    "example": "adapters/python-proxy/example.py",
+    "command": "python3 adapters/python-proxy/example.py"
+  },
+  {
+    "area": "F",
+    "slug": "cloudflare-worker",
+    "title": "Cloudflare Worker",
+    "test": "tests/proxy.test.mjs",
+    "example": "adapters/cloudflare-worker/example.mjs",
+    "command": "node adapters/cloudflare-worker/example.mjs"
+  },
+  {
+    "area": "F",
+    "slug": "vercel-edge",
+    "title": "Vercel Edge",
+    "test": "tests/proxy.test.mjs",
+    "example": "adapters/vercel-edge/example.mjs",
+    "command": "node adapters/vercel-edge/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "js-sdk",
+    "title": "JavaScript for websites and web apps",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/js-sdk/example.mjs",
+    "command": "node adapters/js-sdk/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "react",
+    "title": "React report hook",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/react/example.mjs",
+    "command": "node adapters/react/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "swift",
+    "title": "Swift package for iOS",
+    "test": "packages/swift/test.sh",
+    "example": "adapters/swift/example.swift",
+    "command": "sh adapters/swift/run.sh"
+  },
+  {
+    "area": "G",
+    "slug": "kotlin",
+    "title": "Kotlin library for Android",
+    "test": "packages/kotlin/test.sh",
+    "example": "adapters/kotlin/example.kt",
+    "command": "sh adapters/kotlin/run.sh"
+  },
+  {
+    "area": "G",
+    "slug": "electron",
+    "title": "Electron desktop apps",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/electron/example.mjs",
+    "command": "node adapters/electron/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "tauri",
+    "title": "Tauri desktop apps",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/tauri/example.mjs",
+    "command": "node adapters/tauri/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "voice",
+    "title": "Voice agents and call scripts",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/voice/example.mjs",
+    "command": "node adapters/voice/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "slack",
+    "title": "Slack",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/slack/example.mjs",
+    "command": "node adapters/slack/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "discord",
+    "title": "Discord",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/discord/example.mjs",
+    "command": "node adapters/discord/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "telegram",
+    "title": "Telegram",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/telegram/example.mjs",
+    "command": "node adapters/telegram/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "whatsapp",
+    "title": "WhatsApp",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/whatsapp/example.mjs",
+    "command": "node adapters/whatsapp/example.mjs"
+  },
+  {
+    "area": "G",
+    "slug": "sms",
+    "title": "SMS text messages",
+    "test": "tests/products.test.mjs",
+    "example": "adapters/sms/example.mjs",
+    "command": "node adapters/sms/example.mjs"
+  }
+]
