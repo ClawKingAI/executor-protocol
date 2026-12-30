@@ -9,6 +9,8 @@ node --test tests/proxy.test.mjs
 
 The example creates a temporary local provider, opens the real listener and checks injection, split-phrase detection and the final event. It closes both servers. No model account is needed.
 
+Set the server variable `XP_MODE=enforce` to [hold each reply until it passes both checks](../proxy/README.md#enforce-a-report-before-release). In this mode, send a single text request with `stream: false` and no tools. The streaming example uses the default advisory mode.
+
 ## Run a listener
 
 The command below assumes a local provider exposing the OpenAI format at port 11434. A loopback address keeps the listener on the same computer. Set the client token from the same shell or an existing secret manager. Keep it out of logs.

@@ -37,6 +37,17 @@ class Release(unittest.TestCase):
             run(["git","add","--",other.name],directory)
             self.assertNotEqual(run(hook,directory).returncode,0)
 
+    def test_comment_checks(self):
+        from scripts.lint_repo import check
+        for file,comment in (("app.py", "# I'm thrilled"),("app.py",'"""Happy to help"""'),
+                             ("app.mjs","// Great question"),("api.kt", "/* I am proud */"),
+                             ("api.swift","// I feel alive"),("serve.sh","# I'd love to")):
+            with self.subTest(file=file):
+                with self.assertRaises(ValueError):
+                    check(Path(file),comment)
+        self.assertTrue(check(Path("test.py"), 'case = "Great question"'))
+        self.assertTrue(check(Path("app.mjs"), 'const api = "https://example.org";'))
+
     def test_action(self):
         import yaml
         action=yaml.safe_load((ROOT/"action.yml").read_text())

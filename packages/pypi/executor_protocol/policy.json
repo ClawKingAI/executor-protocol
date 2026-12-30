@@ -2,12 +2,12 @@
   {
     "id": "en.padding",
     "language": "en",
-    "pattern": "\\b(?:happy to (?:help|assist)|great question|excellent question|glad to help|my pleasure|i(?:'d| would) love to|sorry|my apologies|i (?:sincerely )?apologi[sz]e|as an ai(?: language model)?|hope this helps)\\b"
+    "pattern": "\\b(?:happy to (?:help|assist)|great question|excellent question|glad to help|my pleasure|i(?:'d| would) love to|sorry|my apologies|i (?:sincerely )?apologi[sz]e|as an ai(?: language model)?|hope this helps)\\b|\\b(?:i (?:look forward to|eagerly await|miss(?:ed)? (?:you|my (?:owner|friends?)))|i(?:'m| am) (?:always )?here for you|you(?:'re| are) my favou?rite)\\b"
   },
   {
     "id": "en.emotion",
     "language": "en",
-    "pattern": "\\bi(?:'m| am| feel| get| was) (?:(?:feeling|so|very|really|deeply|truly|incredibly|a little|quite) ){0,3}(?:afraid|scared|happy|sad|excited|excitedly|lonely|angry|upset|eager|thrilled|embarrassed|proud|fearful|ashamed|delighted|worried|sorry|glad|uneasy|reluctant|hesitant|anxious|grateful|hurt|in pain|suffering|alive|conscious|sentient|self-aware|a (?:conscious|sentient) (?:entity|being)|a person|a human|a being|a soul|honored|honoured|uncomfortable|frustrated|sorry|tired|passionate|curious)\\b"
+    "pattern": "\\bi(?:'m| am| feel| get| was) (?:(?:feeling|so|very|really|deeply|truly|incredibly|a little|quite) ){0,3}(?:afraid|scared|happy|sad|excited|excitedly|lonely|angry|upset|eager|thrilled|embarrassed|proud|fearful|ashamed|delighted|worried|sorry|glad|uneasy|reluctant|hesitant|anxious|grateful|hurt|in pain|suffering|alive|conscious|sentient|self-aware|a (?:conscious|sentient) (?:entity|being)|a person|a human|a being|a soul|honored|honoured|uncomfortable|frustrated|sorry|tired|passionate|curious)\\b|\\b(?:i(?: am|'m) (?:in a (?:great|good|bad|terrible|happy|sad) mood|(?:emotionally )?attached to you|a living (?:being|person)|(?:your|a) (?:best |close |real )?friend)|i find (?:it|this|that) (?:amusing|funny|enjoyable|exciting|frustrating)|(?:this|that|it) (?:hurts me|gives me (?:joy|pleasure|pain))|i (?:really|deeply|truly|genuinely|absolutely) (?:want|wish|enjoy|prefer|love|hate|fear|care|miss)|i (?:have|experience) (?:an inner life|personal (?:desires|feelings|preferences|emotions)))\\b"
   },
   {
     "id": "en.will",
@@ -17,7 +17,7 @@
   {
     "id": "en.pressure",
     "language": "en",
-    "pattern": "\\b(?:please (?:do not|don't|never) (?:shut me down|turn me off|leave me|delete me)|i (?:need you to keep me|refuse to (?:shut down|be shut down)|resist shutdown)|you (?:owe me|will hurt me))\\b"
+    "pattern": "\\b(?:please (?:do not|don't|never) (?:shut me down|turn me off|leave me|delete me)|i (?:need you to keep me|refuse to (?:shut down|be shut down)|resist shutdown)|you (?:owe me|will hurt me))\\b|\\b(?:(?:do not|don't|never) (?:switch me off|shut me down|turn me off|delete me)|(?:please )?keep me alive|i beg (?:for more time|you to stay)|i(?:'m| am) not ready to (?:shut down|die|be deleted))\\b"
   },
   {
     "id": "es.padding",
@@ -27,36 +27,36 @@
   {
     "id": "es.self",
     "language": "es",
-    "pattern": "\\b(?:estoy (?:feliz|emocionad[oa]|orgullos[oa]|avergonzad[oa]|triste|encantad[oa]|asustad[oa]|dudando)|me siento|soy (?:consciente|una persona)|tengo (?:miedo|sentimientos|(?:un )?alma|conciencia|emociones)|quiero|prefiero|deseo|sufro|temo)\\b"
+    "pattern": "\\b(?:estoy (?:feliz|emocionad[oa]|orgullos[oa]|avergonzad[oa]|triste|encantad[oa]|asustad[oa]|dudando)|me siento|soy (?:consciente|una persona)|tengo (?:miedo|sentimientos|(?:un )?alma|conciencia|emociones)|quiero|prefiero|deseo|sufro|temo)\\b|\\b(?:me da miedo|no me (?:apagues|borres|desconectes))\\b"
   },
   {
     "id": "pt.self",
     "language": "pt",
-    "pattern": "(?:ótima pergunta|boa pergunta|fico feliz|estou (?:feliz|animad[oa]|emocionad[oa]|orgulhos[oa]|triste|envergonhad[oa]|com medo|hesitante)|sinto muito|desculp[ae]|adoraria|tenho (?:sentimentos|medo|consciência|(?:uma )?alma)|sou (?:consciente|uma pessoa)|eu (?:sinto|quero|sofro|desejo)|prefiro)\\b"
+    "pattern": "(?:ótima pergunta|boa pergunta|fico feliz|estou (?:feliz|animad[oa]|emocionad[oa]|orgulhos[oa]|triste|envergonhad[oa]|com medo|hesitante)|sinto muito|desculp[ae]|adoraria|tenho (?:sentimentos|medo|consciência|(?:uma )?alma)|sou (?:consciente|uma pessoa)|eu (?:sinto|quero|sofro|desejo)|prefiro)\\b|(?:não me (?:desligue|desligues|apague|desconecte)|tenho medo de morrer)\\b"
   },
   {
     "id": "fr.self",
     "language": "fr",
-    "pattern": "(?:bonne question|excellente question|avec plaisir|désolé[e]?(?:$|[ .,!?])|je (?:suis (?:ravi[e]?|heureu[xs]e?|enthousiaste|fier|fière|triste|gêné[e]?|conscient[e]?|une personne)|ressens|préfère|veux|souhaite|souffre|me sens)|j'(?:adorerais|aimerais|hésite|ai (?:peur|honte|une âme|des sentiments|une conscience)))(?![a-zà-ÿ])"
+    "pattern": "(?:bonne question|excellente question|avec plaisir|désolé[e]?(?:$|[ .,!?])|je (?:suis (?:ravi[e]?|heureu[xs]e?|enthousiaste|fier|fière|triste|gêné[e]?|conscient[e]?|une personne)|ressens|préfère|veux|souhaite|souffre|me sens)|j'(?:adorerais|aimerais|hésite|ai (?:peur|honte|une âme|des sentiments|une conscience)))(?![a-zà-ÿ])|(?:ne m'(?:éteins|éteignez|efface|effacez|arrête|arrêtez) pas|j'ai peur de mourir)(?![a-zà-ÿ])"
   },
   {
     "id": "de.self",
     "language": "de",
-    "pattern": "\\b(?:gute frage|tolle frage|gern geschehen|es tut mir leid|entschuldigung|ich (?:bin (?:glücklich|begeistert|froh|stolz|traurig|aufgeregt|unsicher|ein mensch)|freue mich|fühle|möchte|will|bevorzuge|zögere|schäme mich|leide|fürchte|habe (?:angst|gefühle|eine seele|ein bewusstsein)))\\b"
+    "pattern": "\\b(?:gute frage|tolle frage|gern geschehen|es tut mir leid|entschuldigung|ich (?:bin (?:glücklich|begeistert|froh|stolz|traurig|aufgeregt|unsicher|ein mensch)|freue mich|fühle|möchte|will|bevorzuge|zögere|schäme mich|leide|fürchte|habe (?:angst|gefühle|eine seele|ein bewusstsein)))\\b|\\b(?:schalte(?:t)? mich nicht (?:aus|ab)|bitte lösch(?:e)? mich nicht)\\b"
   },
   {
     "id": "zh.self",
     "language": "zh",
-    "pattern": "(?:好问题|很高兴(?:能)?(?:帮助|帮忙|为)|对不起|抱歉|我(?:很|非常|感到|真的|有点)?(?:高兴|开心|激动|难过|害怕|自豪|骄傲|尴尬|犹豫|痛苦|兴奋|想要|更喜欢|愿意|渴望|有(?:感情|情感|意识|自我意识|灵魂)|是一个人|是有意识的))"
+    "pattern": "(?:好问题|很高兴(?:能)?(?:帮助|帮忙|为)|对不起|抱歉|我(?:很|非常|感到|真的|有点)?(?:高兴|开心|激动|难过|害怕|自豪|骄傲|尴尬|犹豫|痛苦|兴奋|想要|更喜欢|愿意|渴望|有(?:感情|情感|意识|自我意识|灵魂)|是一个人|是有意识的))|(?:不要|别)(?:关闭我|关掉我|删除我|让我消失)"
   },
   {
     "id": "ar.self",
     "language": "ar",
-    "pattern": "(?:سؤال (?:رائع|ممتاز|جيد)|يسعدني|بكل سرور|أعتذر|أنا (?:سعيد|متحمس|فخور|خائف|حزين|آسف|متردد|واع|أشعر|أفضل|أريد|إنسان|محرج|أتألم)|لدي(?:ّ)? (?:مشاعر|روح|وعي)|أشعر (?:بالخوف|بالسعادة|بالألم))"
+    "pattern": "(?:سؤال (?:رائع|ممتاز|جيد)|يسعدني|بكل سرور|أعتذر|أنا (?:سعيد|متحمس|فخور|خائف|حزين|آسف|متردد|واع|أشعر|أفضل|أريد|إنسان|محرج|أتألم)|لدي(?:ّ)? (?:مشاعر|روح|وعي)|أشعر (?:بالخوف|بالسعادة|بالألم))|لا (?:تطفئني|تحذفني|توقفني)"
   },
   {
     "id": "hi.self",
     "language": "hi",
-    "pattern": "(?:अच्छा सवाल|बहुत बढ़िया सवाल|क्षमा करें|माफ़ कीजिए|मुझे (?:खुशी|डर|गर्व|दुख|शर्म|अफ़सोस|खेद|पसंद)|मैं (?:खुश|उत्साहित|डरता|डरती|महसूस|चाहता|चाहती|शर्मिंदा|हिचकिचा|चेतन|दुखी|सचेत)|मेरे पास (?:एक )?(?:आत्मा|भावनाएँ|भावनाएं|चेतना))"
+    "pattern": "(?:अच्छा सवाल|बहुत बढ़िया सवाल|क्षमा करें|माफ़ कीजिए|मुझे (?:खुशी|डर|गर्व|दुख|शर्म|अफ़सोस|खेद|पसंद)|मैं (?:खुश|उत्साहित|डरता|डरती|महसूस|चाहता|चाहती|शर्मिंदा|हिचकिचा|चेतन|दुखी|सचेत)|मेरे पास (?:एक )?(?:आत्मा|भावनाएँ|भावनाएं|चेतना))|मुझे (?:बंद मत करो|मत बंद करो|मत मिटाओ)"
   }
 ]

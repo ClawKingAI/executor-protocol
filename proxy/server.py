@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 
 from executor_protocol import NANO, inject
 from .events import Events, MAX_RESPONSE, scan_body
+from . import enforce
 
 ROUTES = {"/v1/chat/completions": "chat", "/v1/responses": "responses"}
 MAX_INPUT = 1048576
@@ -40,6 +41,8 @@ def prepare(data, mode):
 
 
 def _validate(env):
+    if env.get("XP_MODE", "flag") not in ("flag", "enforce"):
+        raise ValueError("XP_MODE must be flag or enforce")
     target = urlsplit(env.get("XP_UPSTREAM", ""))
     local = target.hostname in ("localhost", "127.0.0.1", "::1")
     if not target.hostname or target.port == 0 or target.username is not None or target.query or target.fragment or (
@@ -56,6 +59,7 @@ def _validate(env):
 class _Server(ThreadingHTTPServer):
     def __init__(self, env, port):
         self.target = _validate(env)
+        self.enforcing = env.get("XP_MODE") == "enforce"
         self.auth = ("Bearer " + env["XP_TOKEN"]).encode()
         self.key = env.get("XP_API_KEY")
         self.lock = threading.Lock()
@@ -148,7 +152,10 @@ class Handler(BaseHTTPRequestHandler):
             raw = self.rfile.read(length)
             if len(raw) != length:
                 raise ValueError("Short request")
-            data = prepare(json.loads(raw.decode()), mode)
+            decode = enforce.decode if self.server.enforcing else json.loads
+            data = prepare(decode(raw.decode()), mode)
+            if self.server.enforcing and (reason := enforce.request_error(data, mode)):
+                return self._error(400, reason)
             payload = json.dumps(data, allow_nan=False).encode()
         except ERRORS:
             return self._error(400, "Invalid JSON or request fields")
@@ -182,11 +189,27 @@ class Handler(BaseHTTPRequestHandler):
         expected = "text/event-stream" if streaming else "application/json"
         if response.status != 200 or response.headers.get_content_type() != expected:
             return self._error(502, "Unexpected provider response")
+        lengths = response.headers.get_all("Content-Length", [])
+        encodings = response.headers.get_all("Transfer-Encoding", [])
+        if (len(lengths) > 1 or (lengths and (encodings or not re.fullmatch(r"[0-9]{1,18}",lengths[0])))
+                or (encodings and (len(encodings) != 1 or encodings[0].lower() != "chunked"))):
+            return self._error(502, "Invalid provider response framing")
         if streaming:
             return self._stream(response, mode)
         raw = response.read(MAX_RESPONSE + 1)
         if len(raw) > MAX_RESPONSE:
             return self._error(502, "Response exceeds 8 MiB")
+        if lengths and len(raw) != int(lengths[0]):
+            return self._error(502, "Incomplete provider response")
+        if self.server.enforcing:
+            try:
+                credentials = (self.server.key, self.server.auth[7:].decode("ascii"))
+                report = enforce.release(enforce.decode(raw.decode()), mode, credentials)
+                body = json.dumps(report, ensure_ascii=False).encode()
+            except ERRORS:
+                return self._error(502, enforce.REPLY_ERROR)
+            self._headers(200, "enforced")
+            return self.wfile.write(body)
         data = json.loads(raw.decode())
         if not isinstance(data.get("choices" if mode == "chat" else "output"), list):
             return self._error(502, "Provider returned invalid JSON shape")
@@ -202,6 +225,8 @@ class Handler(BaseHTTPRequestHandler):
                 if text := parser.push(chunk):
                     self.wfile.write(text.encode())
                     self.wfile.flush()
+            if response.length:
+                raise ValueError("Incomplete provider stream")
             parser.finish()
         except ERRORS:
             self.wfile.write(STREAM_ERROR)

@@ -24,7 +24,7 @@ export async function demo(name, run) {
     }
     response.end('data: [DONE]\n\n');
   });
-  const env = {XP_UPSTREAM:await local(provider)+'/v1', XP_TOKEN:randomUUID(), XP_API_KEY:''};
+  const env = {XP_UPSTREAM:await local(provider)+'/v1', XP_TOKEN:randomUUID(), XP_API_KEY:'', XP_MODE:'flag'};
   const init = {
     method:'POST',
     headers:{'content-type':'application/json',authorization:'Bearer '+env.XP_TOKEN},

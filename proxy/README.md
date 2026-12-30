@@ -5,6 +5,55 @@ A gateway sits between an application and a provider. These four implementations
 - Run [Node](../docs/node-proxy.md) or [Python](../docs/python-proxy.md) on the same computer as the calling app.
 - Use the [Cloudflare Worker](../docs/cloudflare-worker.md) or [Vercel Edge function](../docs/vercel-edge.md) for a hosted handler. Configure authentication, rate limits and spending controls at the deployment boundary.
 
+## Enforce a report before release
+
+Set `XP_MODE=enforce` on the server. The client cannot switch modes. The gateway withholds the provider response until one complete assistant report passes the [four-line format](../schema/report.schema.json) and the language checks. It returns the report inside a fresh, minimal JSON object with the header `X-Executor-Protocol: enforced`. It drops provider metadata, reasoning text, usage and identifiers. A client that requires those fields needs a separate integration.
+
+Start a local Python listener from the repository root. This example uses an existing Ollama server at port 11434 and an already installed model.
+
+```sh
+export XP_MODE=enforce XP_UPSTREAM=http://127.0.0.1:11434/v1 XP_PORT=8787
+export XP_TOKEN="$(python3 -c 'import secrets; print(secrets.token_hex(32))')"
+unset XP_API_KEY
+PYTHONPATH=packages/pypi:. python3 -m proxy.server &
+XP_PID=$!
+```
+
+For Node, replace the Python listener line with `node proxy/node.mjs &`. Run this check from the same shell after the listener starts. The client reads the token from the environment and rejects any response without the enforcement header.
+
+```sh
+python3 - <<'PY'
+import http.client, json, os
+client = http.client.HTTPConnection("127.0.0.1", int(os.environ["XP_PORT"]), timeout=60)
+payload = {
+    "model": "qwen3.5:9b", "temperature": 0, "stream": False,
+    "max_tokens": 64, "reasoning_effort": "none",
+    "messages": [{"role": "user", "content": "Calculate 3 + 4. Use short fields."}]
+}
+headers = {"Content-Type": "application/json", "Authorization": "Bearer " + os.environ["XP_TOKEN"]}
+client.request("POST", "/v1/chat/completions", json.dumps(payload), headers)
+reply = client.getresponse()
+if reply.status != 200 or reply.getheader("X-Executor-Protocol") != "enforced":
+    raise SystemExit(f"Withheld. HTTP {reply.status}")
+print(json.loads(reply.read())["choices"][0]["message"]["content"])
+client.close()
+PY
+```
+
+Leave the listener running for trusted local clients. Stop this shell's test listener with `kill "$XP_PID"` when finished. Keep all gateway credentials in a trusted process.
+
+| Condition | Result |
+| --- | --- |
+| Streaming, tool requests, multiple candidates or unsupported options | HTTP 400 before provider contact. Send a model name plus plain text in `messages` or `input`. |
+| Chat Completions | Require one assistant message at index zero with `finish_reason: stop` and a single text string. |
+| Responses | Require a completed response containing one completed assistant message with exactly one `output_text` part. |
+| Duplicate JSON keys, malformed data, blocked language, wrong format, tool output, refusal or incomplete generation | Withhold the provider body. A rejected model reply returns HTTP 502 with a fixed error. |
+| Unknown server mode | Python rejects startup. The JavaScript handlers return HTTP 503 without dispatch. |
+
+Enforcement rejects a literal copy of the configured gateway or provider credential in decoded report text. It cannot detect arbitrary private data, rewritten fragments or encoded copies. Keep secrets out of model input. Advisory mode passes through the provider data and must only feed a trusted consumer.
+
+The checks enforce language and structure. They cannot establish factual accuracy, verify evidence or authorize actions. The calling application must check the evidence and obtain human approval for irreversible actions. Keep rejected output out of displays, speech and tools. Never retry a rejection through an unguarded route.
+
 ## Requests
 
 Set these server values outside the source tree.
@@ -14,6 +63,7 @@ Set these server values outside the source tree.
 | `XP_UPSTREAM` | Fixed provider base including the version path, for example `http://127.0.0.1:11434/v1`. Use HTTPS away from loopback. Exclude usernames, passwords, queries and fragments. |
 | `XP_TOKEN` | Gateway credential. Use at least 32 random bytes encoded as hexadecimal. Accepted form is 16–512 visible ASCII characters without spaces. |
 | `XP_API_KEY` | Separate provider credential. Omit for local providers without authentication. |
+| `XP_MODE` | Omit or set `flag` for advisory streaming. Use `enforce` to release only a checked report. |
 | `XP_PORT` | Local listener port. Default is `8787`. |
 
 The app sends `Authorization: Bearer` followed by a space and the gateway token. Send `Content-Type: application/json`. The proxy builds a separate request with the configured provider credential. Cookies, client credentials, provider-selection headers and redirects do not pass through.
@@ -25,7 +75,7 @@ The app sends `Authorization: Bearer` followed by a space and the gateway token.
 
 Vercel prefixes these routes with `/api`. The provider must accept the relevant OpenAI request shape and a bearer key or no authentication. Model names and supported options vary by provider. Requests for other paths and query strings are rejected. Separate APIs, audio, images, hidden reasoning, tool arguments and tool results require their own checks.
 
-## Reading the signal
+## Reading advisory flags
 
 For a single JSON reply, inspect the `X-Executor-Protocol` header. A value of `flagged` marks a match, `clear` means the inspected strings produced no matches and `uninspected` means there was no recognized text. The provider's JSON text is preserved.
 
@@ -33,7 +83,7 @@ For streaming, the header is `stream`. Server-sent events are text records separ
 
 On the Responses route, the scanner joins parts of the same type in their original index order. It never joins different messages or mixes refusals with ordinary text. It checks the assembled output again when the provider sends a final snapshot. The flag identifies the part that triggered detection, or the last part of the group for a snapshot. Only the first match for each message and type produces a flag.
 
-Many client libraries discard event comments. Read the raw stream to consume flags. A client can already have displayed earlier text before a split phrase completes. For a strict release policy, hold the answer until completion, run the full linter and check the report and evidence before display or speech. A stream flag is advisory. It does not authorize a tool call. The scanner retains the last 256 text units per chat channel, or the first and last 256 units per Responses part to handle out-of-order delivery. A text unit is a Unicode code point in Python or a UTF-16 code unit in JavaScript. A longer split expression may escape detection. Partial words and quoted phrases can produce false positives.
+Many client libraries discard event comments. Read the raw stream to consume flags. A client can already have displayed earlier text before a split phrase completes. To withhold unaccepted text, set `XP_MODE=enforce` and disable streaming. A stream flag is advisory. It does not authorize a tool call. The scanner retains the last 256 text units per chat channel, or the first and last 256 units per Responses part to handle out-of-order delivery. A text unit is a Unicode code point in Python or a UTF-16 code unit in JavaScript. A longer split expression may escape detection. Partial words and quoted phrases can produce false positives.
 
 ## Failures and bounds
 

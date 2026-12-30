@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {createServer} from 'node:http';
 import {once} from 'node:events';
@@ -35,14 +36,33 @@ async function listen(t,server) {
   return 'http://127.0.0.1:' + server.address().port;
 }
 
-async function fixture(t) {
+const strictCases = JSON.parse(readFileSync(new URL('./proxy-enforce.json',import.meta.url),'utf8'));
+
+function strictReply(key, name) {
+  const {reply,reject}=strictCases[key];
+  if (name === 'duplicate') return '{"\\u006fbject":"private-canary",'+ JSON.stringify(reply).slice(1);
+  if (name === 'echo') return JSON.stringify(reply).replace('3 records in run 42.',providerKey);
+  if (name === 'gate-echo') return JSON.stringify(reply).replace('3 records in run 42.',token);
+  if (name === 'valid') return JSON.stringify(reply);
+  const [path,value] = reject[Number(name)];
+  const copy=structuredClone(reply);
+  const keys=path.split('.');
+  const last=keys.pop();
+  keys.reduce((object,k)=>object[k],copy)[last]=value;
+  return JSON.stringify(copy);
+}
+
+async function fixture(t,settings={}) {
   const calls = [];
   const upstream = await listen(t,createServer(async (req,res) => {
     const chunks = [];
     for await (const chunk of req) chunks.push(chunk);
     const input = JSON.parse(Buffer.concat(chunks));
     calls.push({input, headers:req.headers, url:req.url});
-    if (input.model === 'multipart') {
+    if (input.model?.startsWith('strict-')) {
+      const key = req.url.endsWith('responses') ? 'responses' : 'chat';
+      res.writeHead(200, {'content-type':'application/json'}).end(strictReply(key,input.model.slice(7)));
+    } else if (input.model === 'multipart') {
       const mime = input.stream ? 'text/event-stream' : 'application/json';
       res.writeHead(200, {'content-type':mime}).end(input.stream ? multipartStream : JSON.stringify(multipart));
     } else if (input.model === 'redirect') {
@@ -61,7 +81,7 @@ async function fixture(t) {
         ? {output:[{type:'message',content:[{type:'output_text',text:'Count: 3.'}]}]} : body));
     }
   }));
-  const env = {XP_UPSTREAM:upstream+'/v1', XP_TOKEN:token, XP_API_KEY:providerKey};
+  const env = {XP_UPSTREAM:upstream+'/v1', XP_TOKEN:token, XP_API_KEY:providerKey,...settings};
   const base = await listen(t,createProxy(env));
   const request = (route, input) => new Request(base+route,{
     method:'POST', headers:{authorization:'Bearer '+token,'content-type':'application/json',cookie:'do-not-copy'},
@@ -294,4 +314,50 @@ test('Node HTTP gateway signals a multipart match exactly once and preserves ori
   const text=await stream.text();
   assert.match(text,/: xp-flag 0.1.text\n/);
   assert.equal(text.replace(': xp-flag 0.1.text\n',''),multipartStream.replaceAll('\r',''));
+});
+
+test('enforcing Node listener releases only the checked report for both routes',async t=>{
+  const {request}=await fixture(t,{XP_MODE:'enforce'});
+  for (const [key,path,payload] of [['chat',chat,{messages}],['responses','/v1/responses',{input:'Count'}]]) {
+    const valid=await fetch(request(path,{...payload,model:'strict-valid'}));
+    assert.equal(valid.status,200);
+    assert.equal(valid.headers.get('x-executor-protocol'),'enforced');
+    const data=await valid.json();
+    assert.ok(!JSON.stringify(data).includes('private-canary'));
+    const text=key==='chat' ? data.choices[0].message.content : data.output[0].content[0].text;
+    assert.equal(text,strictCases.report);
+    for (const name of ['duplicate','echo','gate-echo',...strictCases[key].reject.keys()]) {
+      const reply=await fetch(request(path,{...payload,model:'strict-'+name}));
+      assert.equal(reply.status,502,key+' '+name);
+      const body=await reply.text();
+      assert.ok(!body.includes('private-canary') && !body.includes(providerKey) && !body.includes(token));
+    }
+  }
+});
+
+test('enforce rejects streams and tool requests before dispatch and invalid modes fail closed',async t=>{
+  const {request,env,calls}=await fixture(t,{XP_MODE:'enforce'});
+  for (const input of [{stream:true},{tools:[{type:'function'}]},{n:2},{arguments:'data'}]) {
+    const reply=await fetch(request(chat,{messages,model:'strict-valid',...input}));
+    assert.equal(reply.status,400);
+    if (input.stream) assert.match(await reply.text(),/stream/i);
+  }
+  const input={input:'Count',model:'strict-valid',reasoning:{effort:{arguments:'x'}}};
+  assert.equal((await fetch(request('/v1/responses',input))).status,400);
+  const badMode=await fixture(t,{XP_MODE:'enforc'});
+  assert.equal((await fetch(badMode.request(chat,{messages}))).status,503);
+  assert.equal(badMode.calls.length,0);
+  assert.equal(calls.length,0);
+  const old=Object.fromEntries(Object.keys(env).map(k=>[k,process.env[k]]));
+  Object.assign(process.env,env);
+  t.after(()=>{ for (const [k,v] of Object.entries(old)) {
+    if (v===undefined) delete process.env[k];
+    else process.env[k]=v;
+  } });
+  const workers=[r=>cloudflare.fetch(r,env), r=>vercel(new Request(r.url.replace('/v1/','/api/v1/'),r))];
+  for (const run of workers) {
+    const response=await run(request(chat,{messages,model:'strict-0'}));
+    assert.equal(response.status,502);
+    assert.ok(!(await response.text()).includes('private-canary'));
+  }
 });

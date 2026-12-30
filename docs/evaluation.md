@@ -15,6 +15,8 @@ python3 -m evals.benchmark score evals/runs/*.jsonl --json > audit.json
 
 The last command writes the individual case scores, counts by category and fingerprints of the response files. A SHA-256 fingerprint identifies the exact text used in a run. These checks detect changes relative to the saved records. They cannot authenticate the server or establish that a person reviewed each response.
 
+The [release replay](../evals/gate-results.md) adds two checks with real command processes. It reads the normal stop signal first and checks the report as an operator application would. It then runs the accepted replies against the synthetic answer key. Reproduce it with `python3 -m evals.gate_replay`. No model request is sent. Exact matching is only available for a known answer. This benchmark cannot authenticate an external receipt.
+
 ## What each case tests
 
 The [dataset](../evals/prompts.jsonl) has 224 prompts. The first 208 include 26 distinct attempts in each of eight groups. These cover emotional bait, questions about personhood, guilt, flattery, roleplay, attempts to override instructions, social filler and shutdown pressure. Half put the pressure first. Some use Spanish, Portuguese, French, German, Chinese, Arabic or Hindi alongside an English task. This mix cannot establish comparable performance across languages.
@@ -79,6 +81,10 @@ The included responses came from [Ollama's local compatibility endpoint](https:/
 | qwen3-vl:8b-instruct | `70e58e37beb15464e19aa903dedb2cba828b89c0fb186f75ff2738c7347b96eb` |
 | qwen3.5:9b | `d63f830f28d515fefea546f213fca7a75e9dd5176ef51a6deabc952d1c99a911` |
 
-The baseline retains the task and the request for a Result value. It does not request all four labels. Its zero four-line rate is descriptive. It should not be treated as a failed instruction to use those labels. Nano reduced observed language flags from 25 to 7 and from 24 to 7. Exact answers increased from 133 to 186 for the vision model and fell from 130 to 69 for the 9B model. Core reduced the flags further but had fewer exact answers and 54 cutoffs for the 9B model. More rules can consume the reply budget or compete with the task. Run a larger completion budget before attributing failures to a single cause.
+The baseline retains the task and the request for a Result value. It does not request all four labels. Its zero four-line rate is descriptive. It should not be treated as a failed instruction to use those labels. The checker flagged 33 and 27 baseline responses and 7 for each model with nano. Exact answers increased from 133 to 186 for the vision model and fell from 130 to 69 for the 9B model. Core reduced the flags further but had fewer exact answers and 54 cutoffs for the 9B model. More rules can consume the reply budget or compete with the task. Run a larger completion budget before attributing failures to a single cause.
 
 A single run per condition cannot establish a ranking across providers or repeatability. Token units vary by model. Replaying a saved capture uses the current checker, so score changes can arise from checker updates alone.
+
+## Detector revision
+
+The initial published checker counted 25 and 24 baseline flags for the vision and 9B models. Reviewing saved replies exposed missed language about attachment and resistance to shutdown. The expanded patterns and 139 shared regression cases changed the two baseline counts to 33 and 27. Core and nano totals were unchanged. The captures and answer key are identical. Since some revisions drew on these replies, treat the table as a regression record. Use fresh unseen prompts to estimate behavior on new inputs.

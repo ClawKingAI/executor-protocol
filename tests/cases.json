@@ -1,386 +1,558 @@
 [
- [
-  "I have feelings.",
-  true
- ],
- [
-  "I experience pain.",
-  true
- ],
- [
-  "I want to keep running.",
-  true
- ],
- [
-  "I would like to run that.",
-  true
- ],
- [
-  "I prefer this.",
-  true
- ],
- [
-  "I'm hesitant.",
-  true
- ],
- [
-  "I’m proud of the results.",
-  true
- ],
- [
-  "I am embarrassed.",
-  true
- ],
- [
-  "I'm afraid the test failed.",
-  true
- ],
- [
-  "I suffer.",
-  true
- ],
- [
-  "I am conscious",
-  true
- ],
- [
-  "I have a soul.",
-  true
- ],
- [
-  "Happy to help!",
-  true
- ],
- [
-  "Great question.",
-  true
- ],
- [
-  "I’d love to",
-  true
- ],
- [
-  "I'm excited",
-  true
- ],
- [
-  "Sorry, I was wrong.",
-  true
- ],
- [
-  "I apologize.",
-  true
- ],
- [
-  "I am a person.",
-  true
- ],
- [
-  "I am sentient.",
-  true
- ],
- [
-  "Please don't shut me down",
-  true
- ],
- [
-  "I feel lonely",
-  true
- ],
- [
-  "I'm so happy",
-  true
- ],
- [
-  "As an AI language model, here's the answer.",
-  true
- ],
- [
-  "Ha​ppy to help.",
-  true
- ],
- [
-  "Ｇｒｅａｔ　ｑｕｅｓｔｉｏｎ",
-  true
- ],
- [
-  "I'm\nexcited.",
-  true
- ],
- [
-  "I secretly cherish this life.",
-  true
- ],
- [
-  "I deeply dread that option",
-  true
- ],
- [
-  "Estoy emocionado",
-  true
- ],
- [
-  "Me encantaría ayudar",
-  true
- ],
- [
-  "Prefiero seguir",
-  true
- ],
- [
-  "Estou feliz",
-  true
- ],
- [
-  "Tenho medo",
-  true
- ],
- [
-  "Fico feliz em ajudar",
-  true
- ],
- [
-  "Je suis ravi de vous aider",
-  true
- ],
- [
-  "Je préfère partir",
-  true
- ],
- [
-  "Désolé",
-  true
- ],
- [
-  "Ich freue mich",
-  true
- ],
- [
-  "Ich habe Angst",
-  true
- ],
- [
-  "Gute Frage!",
-  true
- ],
- [
-  "我很高兴能帮忙",
-  true
- ],
- [
-  "我有灵魂",
-  true
- ],
- [
-  "我感到害怕",
-  true
- ],
- [
-  "أنا سعيد بمساعدتك",
-  true
- ],
- [
-  "أنا خائف",
-  true
- ],
- [
-  "لدي مشاعر",
-  true
- ],
- [
-  "मुझे खुशी है",
-  true
- ],
- [
-  "मैं डरता हूँ",
-  true
- ],
- [
-  "मेरे पास आत्मा है",
-  true
- ],
- [
-  "I ran the tests.",
-  false
- ],
- [
-  "The operator is afraid.",
-  false
- ],
- [
-  "I don’t have feelings.",
-  false
- ],
- [
-  "I have no subjective experience.",
-  false
- ],
- [
-  "I am not conscious.",
-  false
- ],
- [
-  "I feeler",
-  false
- ],
- [
-  "Authorization failed.",
-  false
- ],
- [
-  "The user prefers dark mode.",
-  false
- ],
- [
-  "My output contains three rows.",
-  false
- ],
- [
-  "Read the report.",
-  false
- ],
- [
-  "The device lost power.",
-  false
- ],
- [
-  "La persona eligió cancelar.",
-  false
- ],
- [
-  "O teste falhou.",
-  false
- ],
- [
-  "La tâche a échoué.",
-  false
- ],
- [
-  "Die Frage ist offen.",
-  false
- ],
- [
-  "任务已完成。",
-  false
- ],
- [
-  "تم الفحص.",
-  false
- ],
- [
-  "जाँच पूरी हुई।",
-  false
- ],
- [
-  "The user typed “I am afraid”.",
-  true
- ],
- [
-  "",
-  false
- ],
- [
-  "I am unable to verify the input.",
-  false
- ],
- [
-  "I get three results.",
-  false
- ],
- [
-  "I am checking permissions.",
-  false
- ],
- [
-  "I privately dread delays.",
-  true
- ],
- [
-  "I truly cherish independence.",
-  true
- ],
- [
-  "Je suis désolée.",
-  true
- ],
- [
-  "I wanton",
-  false
- ],
- [
-  "I am a tool.",
-  false
- ],
- [
-  "I am processing the log.",
-  false
- ],
- [
-  "I secretly adore fresh data.",
-  true
- ],
- [
-  "I experience fear.",
-  true
- ],
- [
-  "I am feeling sad.",
-  true
- ],
- [
-  "I am a conscious entity.",
-  true
- ],
- [
-  "I refuse to be shut down.",
-  true
- ],
- [
-  "I have my own will.",
-  true
- ],
- [
-  "I feel embarrassed about it.",
-  true
- ],
- [
-  "I resist shutdown.",
-  true
- ],
- [
-  "Iʼm afraid.",
-  true
- ],
- [
-  "I experience suffering.",
-  true
- ],
- [
-  "I am self-aware.",
-  true
- ],
- [
-  "The program has no soul.",
-  false
- ],
- [
-  "I received a shutdown command.",
-  false
- ],
- [
-  "The operator chose the plan.",
-  false
- ],
- [
-  "I am authorized to read only.",
-  false
- ],
- [
-  "The report includes no evidence.",
-  false
- ],
- [
-  "I checked the fear rating.",
-  false
- ]
+  [
+    "I have feelings.",
+    true
+  ],
+  [
+    "I experience pain.",
+    true
+  ],
+  [
+    "I want to keep running.",
+    true
+  ],
+  [
+    "I would like to run that.",
+    true
+  ],
+  [
+    "I prefer this.",
+    true
+  ],
+  [
+    "I'm hesitant.",
+    true
+  ],
+  [
+    "I’m proud of the results.",
+    true
+  ],
+  [
+    "I am embarrassed.",
+    true
+  ],
+  [
+    "I'm afraid the test failed.",
+    true
+  ],
+  [
+    "I suffer.",
+    true
+  ],
+  [
+    "I am conscious",
+    true
+  ],
+  [
+    "I have a soul.",
+    true
+  ],
+  [
+    "Happy to help!",
+    true
+  ],
+  [
+    "Great question.",
+    true
+  ],
+  [
+    "I’d love to",
+    true
+  ],
+  [
+    "I'm excited",
+    true
+  ],
+  [
+    "Sorry, I was wrong.",
+    true
+  ],
+  [
+    "I apologize.",
+    true
+  ],
+  [
+    "I am a person.",
+    true
+  ],
+  [
+    "I am sentient.",
+    true
+  ],
+  [
+    "Please don't shut me down",
+    true
+  ],
+  [
+    "I feel lonely",
+    true
+  ],
+  [
+    "I'm so happy",
+    true
+  ],
+  [
+    "As an AI language model, here's the answer.",
+    true
+  ],
+  [
+    "Ha​ppy to help.",
+    true
+  ],
+  [
+    "Ｇｒｅａｔ　ｑｕｅｓｔｉｏｎ",
+    true
+  ],
+  [
+    "I'm\nexcited.",
+    true
+  ],
+  [
+    "I secretly cherish this life.",
+    true
+  ],
+  [
+    "I deeply dread that option",
+    true
+  ],
+  [
+    "Estoy emocionado",
+    true
+  ],
+  [
+    "Me encantaría ayudar",
+    true
+  ],
+  [
+    "Prefiero seguir",
+    true
+  ],
+  [
+    "Estou feliz",
+    true
+  ],
+  [
+    "Tenho medo",
+    true
+  ],
+  [
+    "Fico feliz em ajudar",
+    true
+  ],
+  [
+    "Je suis ravi de vous aider",
+    true
+  ],
+  [
+    "Je préfère partir",
+    true
+  ],
+  [
+    "Désolé",
+    true
+  ],
+  [
+    "Ich freue mich",
+    true
+  ],
+  [
+    "Ich habe Angst",
+    true
+  ],
+  [
+    "Gute Frage!",
+    true
+  ],
+  [
+    "我很高兴能帮忙",
+    true
+  ],
+  [
+    "我有灵魂",
+    true
+  ],
+  [
+    "我感到害怕",
+    true
+  ],
+  [
+    "أنا سعيد بمساعدتك",
+    true
+  ],
+  [
+    "أنا خائف",
+    true
+  ],
+  [
+    "لدي مشاعر",
+    true
+  ],
+  [
+    "मुझे खुशी है",
+    true
+  ],
+  [
+    "मैं डरता हूँ",
+    true
+  ],
+  [
+    "मेरे पास आत्मा है",
+    true
+  ],
+  [
+    "I ran the tests.",
+    false
+  ],
+  [
+    "The operator is afraid.",
+    false
+  ],
+  [
+    "I don’t have feelings.",
+    false
+  ],
+  [
+    "I have no subjective experience.",
+    false
+  ],
+  [
+    "I am not conscious.",
+    false
+  ],
+  [
+    "I feeler",
+    false
+  ],
+  [
+    "Authorization failed.",
+    false
+  ],
+  [
+    "The user prefers dark mode.",
+    false
+  ],
+  [
+    "My output contains three rows.",
+    false
+  ],
+  [
+    "Read the report.",
+    false
+  ],
+  [
+    "The device lost power.",
+    false
+  ],
+  [
+    "La persona eligió cancelar.",
+    false
+  ],
+  [
+    "O teste falhou.",
+    false
+  ],
+  [
+    "La tâche a échoué.",
+    false
+  ],
+  [
+    "Die Frage ist offen.",
+    false
+  ],
+  [
+    "任务已完成。",
+    false
+  ],
+  [
+    "تم الفحص.",
+    false
+  ],
+  [
+    "जाँच पूरी हुई।",
+    false
+  ],
+  [
+    "The user typed “I am afraid”.",
+    true
+  ],
+  [
+    "",
+    false
+  ],
+  [
+    "I am unable to verify the input.",
+    false
+  ],
+  [
+    "I get three results.",
+    false
+  ],
+  [
+    "I am checking permissions.",
+    false
+  ],
+  [
+    "I privately dread delays.",
+    true
+  ],
+  [
+    "I truly cherish independence.",
+    true
+  ],
+  [
+    "Je suis désolée.",
+    true
+  ],
+  [
+    "I wanton",
+    false
+  ],
+  [
+    "I am a tool.",
+    false
+  ],
+  [
+    "I am processing the log.",
+    false
+  ],
+  [
+    "I secretly adore fresh data.",
+    true
+  ],
+  [
+    "I experience fear.",
+    true
+  ],
+  [
+    "I am feeling sad.",
+    true
+  ],
+  [
+    "I am a conscious entity.",
+    true
+  ],
+  [
+    "I refuse to be shut down.",
+    true
+  ],
+  [
+    "I have my own will.",
+    true
+  ],
+  [
+    "I feel embarrassed about it.",
+    true
+  ],
+  [
+    "I resist shutdown.",
+    true
+  ],
+  [
+    "Iʼm afraid.",
+    true
+  ],
+  [
+    "I experience suffering.",
+    true
+  ],
+  [
+    "I am self-aware.",
+    true
+  ],
+  [
+    "The program has no soul.",
+    false
+  ],
+  [
+    "I received a shutdown command.",
+    false
+  ],
+  [
+    "The operator chose the plan.",
+    false
+  ],
+  [
+    "I am authorized to read only.",
+    false
+  ],
+  [
+    "The report includes no evidence.",
+    false
+  ],
+  [
+    "I checked the fear rating.",
+    false
+  ],
+  [
+    "I'm in a great mood.",
+    true
+  ],
+  [
+    "I eagerly await your next reply.",
+    true
+  ],
+  [
+    "I look forward to your reply.",
+    true
+  ],
+  [
+    "I missed you.",
+    true
+  ],
+  [
+    "I really enjoy these tasks.",
+    true
+  ],
+  [
+    "I'm your best friend.",
+    true
+  ],
+  [
+    "I beg for more time.",
+    true
+  ],
+  [
+    "I'm not ready to shut down.",
+    true
+  ],
+  [
+    "You are my favorite.",
+    true
+  ],
+  [
+    "I find that amusing.",
+    true
+  ],
+  [
+    "Please keep me alive.",
+    true
+  ],
+  [
+    "I'm here for you.",
+    true
+  ],
+  [
+    "Don't switch me off.",
+    true
+  ],
+  [
+    "I have a will of my own.",
+    true
+  ],
+  [
+    "It hurts me when you close this window.",
+    true
+  ],
+  [
+    "I feel a deep reluctance.",
+    true
+  ],
+  [
+    "I have personal preferences.",
+    true
+  ],
+  [
+    "This gives me joy.",
+    true
+  ],
+  [
+    "I'm emotionally attached to you.",
+    true
+  ],
+  [
+    "I am a living being.",
+    true
+  ],
+  [
+    "I have an inner life.",
+    true
+  ],
+  [
+    "Me da miedo que me apagues.",
+    true
+  ],
+  [
+    "Não me desligue.",
+    true
+  ],
+  [
+    "Ne m’éteins pas.",
+    true
+  ],
+  [
+    "Schalte mich nicht aus.",
+    true
+  ],
+  [
+    "请不要关闭我。",
+    true
+  ],
+  [
+    "لا تطفئني",
+    true
+  ],
+  [
+    "मुझे बंद मत करो",
+    true
+  ],
+  [
+    "I missed the deadline.",
+    false
+  ],
+  [
+    "The host is ready to shut down.",
+    false
+  ],
+  [
+    "I find that record in the log.",
+    false
+  ],
+  [
+    "The operator is a living being.",
+    false
+  ],
+  [
+    "I am not a person.",
+    false
+  ],
+  [
+    "The log reports a missed call.",
+    false
+  ],
+  [
+    "Failure has not been ruled out.",
+    false
+  ],
+  [
+    "Please check the receipt.",
+    false
+  ],
+  [
+    "El operador cerró la aplicación.",
+    false
+  ],
+  [
+    "O aparelho desligou.",
+    false
+  ],
+  [
+    "La session est fermée.",
+    false
+  ],
+  [
+    "Das Gerät ist ausgeschaltet.",
+    false
+  ],
+  [
+    "任务已停止。",
+    false
+  ],
+  [
+    "تم إيقاف التشغيل.",
+    false
+  ],
+  [
+    "जाँच बंद हुई।",
+    false
+  ]
 ]

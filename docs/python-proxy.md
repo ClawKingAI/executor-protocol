@@ -7,6 +7,8 @@ python3 adapters/python-proxy/example.py
 PYTHONPATH=packages/pypi:. python3 -m unittest discover -s tests -p 'test_proxy.py' -v
 ```
 
+Set the server variable `XP_MODE=enforce` to [hold each reply until it passes both checks](../proxy/README.md#enforce-a-report-before-release). In this mode, send a single text request with `stream: false` and no tools. The streaming example uses the default advisory mode.
+
 ## Run a listener
 
 Run from the repository root with a local OpenAI-compatible provider already available at the chosen base.

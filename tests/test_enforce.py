@@ -48,3 +48,49 @@ class Enforce(unittest.TestCase):
         self.assertEqual((result.returncode,result.stdout),(0,actual))
         substitute=check(actual.replace(b"42",b"43"),"--high-stakes","--expect",ref)
         self.assertEqual((substitute.returncode,substitute.stdout),(1,b""))
+
+    def test_verified_result_only(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            ref=Path(directory)/"measured.txt"
+            ref.write_bytes(b"2 lines in readback-42\n")
+            accepted=check(GOOD,"--expect-result",ref)
+            self.assertEqual((accepted.returncode,accepted.stdout),(0,GOOD))
+            for data in (GOOD.replace(b"2",b"9"),GOOD.replace(b"lines",b"lines counted")):
+                result=check(data,"--expect-result",ref)
+                self.assertEqual((result.returncode,result.stdout),(1,b""))
+            self.assertEqual(check(GOOD,"--expect-result",ref,"--high-stakes").returncode,2)
+            self.assertEqual(check(GOOD,"--expect-result","-").returncode,2)
+            ref.write_bytes(b"2 lines in readback-42\n\n")
+            self.assertEqual(check(GOOD,"--expect-result",ref).returncode,1)
+
+    def test_checkout_command_ignores_unrelated_local_modules(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as directory:
+            (Path(directory)/"executor_protocol.py").write_text('raise RuntimeError("Unexpected module")')
+            result=subprocess.run([ROOT/"xp","enforce","-"],input=GOOD,capture_output=True,cwd=directory,timeout=10)
+            self.assertEqual((result.returncode,result.stdout),(0,GOOD))
+
+    def test_no_implicit_bypass_from_an_empty_setting(self):
+        for option in ("--expect", "--expect-result"):
+            out=check(GOOD,option,"")
+            self.assertEqual((out.returncode,out.stdout),(2,b""))
+
+    def test_input_must_be_distinct_from_reference(self):
+        import tempfile
+        from shutil import copyfile
+        with tempfile.TemporaryDirectory() as temp:
+            candidate=Path(temp)/"candidate"
+            copyfile(ROOT/"examples/receipt.report.txt",candidate)
+            alias=Path(temp)/"alias"
+            linked=Path(temp)/"hardlink"
+            alias.symlink_to(candidate)
+            linked.hardlink_to(candidate)
+            for ref in (candidate,alias,linked):
+                args=[ROOT/"xp","enforce","--high-stakes","--expect",ref]
+                with self.subTest(reference=ref):
+                    out=subprocess.run([*args,candidate],capture_output=True,timeout=5)
+                    self.assertEqual((out.returncode,out.stdout),(2,b""))
+                    with candidate.open("rb") as stream:
+                        out=subprocess.run(args,stdin=stream,capture_output=True,timeout=5)
+                    self.assertEqual((out.returncode,out.stdout),(2,b""))

@@ -1,4 +1,4 @@
 #!/bin/sh
 set -eu
 root=$(CDPATH='' cd "$(dirname "$0")" && pwd)
-PYTHONPATH="$root/packages/pypi" exec python3 -B -m executor_protocol "$@"
+exec python3 -I -B "$root/scripts/xp.py" "$@"

@@ -9,6 +9,8 @@ node --test tests/proxy.test.mjs
 
 The example runs the module's actual fetch handler in Node and contacts a temporary loopback provider. It verifies nano injection, split detection and the final event. It does not deploy the Worker.
 
+Set the Worker binding `XP_MODE=enforce` to [hold each reply until it passes both checks](../proxy/README.md#enforce-a-report-before-release). In this mode, send a single text request with `stream: false` and no tools. The streaming example uses the default advisory mode.
+
 ## Host integration
 
 1. Use [worker.mjs](../adapters/cloudflare-worker/worker.mjs) as the entry point. Keep the shared `proxy/` and `packages/npm/` imports in the build. A [Wrangler configuration](../adapters/cloudflare-worker/wrangler.toml) is included for Cloudflare's command-line tool.

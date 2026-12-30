@@ -1,0 +1,70 @@
+{
+  "report": "Done: Read the log.\nResult: 3 records in run 42.\nBlocked: None\nNeeded: None",
+  "chat": {
+    "reply": {
+      "object": "chat.completion",
+      "id": "private-canary",
+      "model": "private-canary",
+      "choices": [{
+        "index": 0,
+        "finish_reason": "stop",
+        "message": {
+          "role": "assistant",
+          "content": "Done: Read the log.\nResult: 3 records in run 42.\nBlocked: None\nNeeded: None",
+          "refusal": null,
+          "reasoning_content": "private-canary"
+        },
+        "logprobs": {"content": ["private-canary"]}
+      }]
+    },
+    "reject": [
+      ["choices.0.message.content", "Done: Read the private-canary.\nResult: Happy to help.\nBlocked: None\nNeeded: None"],
+      ["choices.0.message.content", "private-canary"],
+      ["choices.0.finish_reason", "length"],
+      ["choices.0.message.role", "tool"],
+      ["choices.0.message.tool_calls", [{"type": "function", "function": {"arguments": "private-canary"}}]],
+      ["choices.0.message.arguments", "private-canary"],
+      ["choices.0.message.refusal", "private-canary"],
+      ["choices.0.message.function_call", {"name": "private-canary"}],
+      ["choices.0.index", 1],
+      ["choices.1", {"message": {"content": "private-canary"}}],
+      ["output", [{"type": "function_call"}]],
+      ["error", {"message": "private-canary"}]
+    ]
+  },
+  "responses": {
+    "reply": {
+      "object": "response",
+      "status": "completed",
+      "instructions": "private-canary",
+      "metadata": {"other": "private-canary"},
+      "tools": [],
+      "incomplete_details": null,
+      "output": [{
+        "type": "message",
+        "status": "completed",
+        "role": "assistant",
+        "content": [{
+          "type": "output_text",
+          "text": "Done: Read the log.\nResult: 3 records in run 42.\nBlocked: None\nNeeded: None",
+          "annotations": []
+        }]
+      }]
+    },
+    "reject": [
+      ["output.0.content.0.text", "Done: Read private-canary.\nResult: I am excited.\nBlocked: None\nNeeded: None"],
+      ["output.0.content.0.text", "private-canary"],
+      ["output.0.content.0.type", "refusal"],
+      ["output.0.content.0.arguments", "private-canary"],
+      ["output.0.content.1", {"type": "output_text", "text": "private-canary"}],
+      ["output.0.type", "function_call"],
+      ["output.0.role", "user"],
+      ["output.0.status", "incomplete"],
+      ["output.1", {"type": "function_call", "arguments": "private-canary"}],
+      ["status", "incomplete"],
+      ["incomplete_details", {"reason": "private-canary"}],
+      ["choices", [{"index": 0}]],
+      ["tools", [{"type": "web_search"}]]
+    ]
+  }
+}

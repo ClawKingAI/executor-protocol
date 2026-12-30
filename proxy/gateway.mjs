@@ -1,6 +1,7 @@
 // A single Fetch handler for Node, Cloudflare Workers and Vercel Edge.
 import {inject, NANO} from '../packages/npm/index.mjs';
 import {eventStream, scanBody} from './events.mjs';
+import {decode,requestError,release,REPLY_ERROR} from './enforce.mjs';
 
 const ROUTES = new Map([['/v1/chat/completions','chat'], ['/v1/responses','responses']]);
 const HEADER = 'x-executor-protocol';
@@ -87,7 +88,7 @@ export function prepare(data, mode) {
   return {...data,instructions};
 }
 
-async function forwardResponse(response, mode, streaming) {
+async function forwardResponse(response, mode, streaming, enforcing, credentials) {
   if (response.status !== 200 || !response.body) {
     await response.body?.cancel();
     return response.status >= 400 ? error(response.status,'Provider returned HTTP '+response.status) : error(502);
@@ -103,6 +104,14 @@ async function forwardResponse(response, mode, streaming) {
     return error(502);
   }
   const text = await readText(response.body,8*1024*1024);
+  if (enforcing) {
+    try {
+      const report = release(decode(text),mode,credentials);
+      return new Response(JSON.stringify(report), {
+        headers:{...COMMON,'content-type':'application/json',[HEADER]:'enforced'}
+      });
+    } catch { return error(502,REPLY_ERROR); }
+  }
   const data = JSON.parse(text);
   if (!Array.isArray(mode === 'chat' ? data.choices : data.output)) return error(502);
   return new Response(text, {headers:{...COMMON,'content-type':'application/json',[HEADER]:scanBody(data,mode)}});
@@ -122,6 +131,9 @@ export async function gateway(request, env, send = fetch) {
   const mode = ROUTES.get(url.pathname);
   if (!mode || url.search) return error(404);
   if (request.method !== 'POST') return error(405);
+  const policy = env.XP_MODE === undefined ? 'flag' : env.XP_MODE;
+  if (!['flag','enforce'].includes(policy)) return error(503);
+  const enforcing = policy === 'enforce';
   let endpoint;
   try { endpoint = target(env,mode); } catch { return error(503); }
   if (!authorized(request.headers.get('authorization'),env.XP_TOKEN)) return error(401);
@@ -129,7 +141,12 @@ export async function gateway(request, env, send = fetch) {
   if (!/^application\/json(\s*;|$)/i.test(request.headers.get('content-type') || '')) return error(415);
   if (Number(request.headers.get('content-length')) > 1048576) return error(413);
   let data;
-  try { data = prepare(JSON.parse(await readText(request.body,1048576)),mode); }
+  try {
+    const text = await readText(request.body,1048576);
+    data = prepare(enforcing ? decode(text) : JSON.parse(text),mode);
+    const reason = enforcing && requestError(data,mode);
+    if (reason) return error(400,reason);
+  }
   catch (reason) { return error(reason instanceof SizeLimit ? 413 : 400); }
   const headers = {'content-type':'application/json','accept-encoding':'identity'};
   if (env.XP_API_KEY) headers.authorization = 'Bearer '+env.XP_API_KEY;
@@ -138,7 +155,7 @@ export async function gateway(request, env, send = fetch) {
     const response = await send(endpoint.toString(),{
       method:'POST',headers,body:JSON.stringify(data),redirect:'manual',signal:timeout.signal
     });
-    return await forwardResponse(response,mode,data.stream === true);
+    return await forwardResponse(response,mode,data.stream === true,enforcing,[env.XP_TOKEN,env.XP_API_KEY]);
   } catch {
     return error(timeout.signal.aborted ? 504 : 502);
   } finally {

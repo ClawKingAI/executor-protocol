@@ -1,5 +1,8 @@
 """Command line interface for a checkout or installed distribution."""
 from pathlib import Path
+from contextlib import nullcontext
+import os
+import stat
 import argparse
 import json
 import sys
@@ -35,26 +38,38 @@ def lint_files(paths, strict):
     return code
 
 
-def _bounded(name):
+def _bounded(source):
     limit = 1_048_576
-    if name == "-":
-        raw = sys.stdin.buffer.read(limit + 1)
-    else:
-        with open(name, "rb") as source:
-            raw = source.read(limit + 1)
+    raw = source.read(limit + 1)
     if len(raw) > limit:
         raise ValueError("size")
     return raw.decode("utf-8").replace("\r\n", "\n")
 
 
+def _read_pair(candidate, reference):
+    source = nullcontext(sys.stdin.buffer) if candidate == "-" else open(candidate, "rb")
+    with source as data:
+        if reference is None:
+            return _bounded(data), None
+        if not reference.strip() or reference == "-":
+            raise OSError("Missing reference")
+        flags = os.O_RDONLY | getattr(os, "O_NONBLOCK", 0) | getattr(os, "O_BINARY", 0)
+        with os.fdopen(os.open(reference, flags), "rb") as trusted:
+            meta = os.fstat(trusted.fileno())
+            if not stat.S_ISREG(meta.st_mode) or os.path.samestat(meta, os.fstat(data.fileno())):
+                raise OSError("A distinct regular host file is required")
+            return _bounded(data), _bounded(trusted)
+
+
 def enforce(args):
     """Write a complete accepted report only. Keep diagnostics off the delivery channel."""
     from .authority import parse_high_stakes, Stop
-    if args.expect == "-" or (args.high_stakes and not args.expect):
+    if args.high_stakes and not args.expect:
         print("xp: supply --expect with an independent host file", file=sys.stderr)
         return 2
     try:
-        text = _bounded(args.file)
+        reference = args.expect if args.expect is not None else args.expect_result
+        text, expected = _read_pair(args.file, reference)
         fields = parse_report(text)
         if args.high_stakes:
             parse_high_stakes(text)
@@ -62,14 +77,17 @@ def enforce(args):
         if hits:
             print("xp: withheld by " + hits[0]["id"], file=sys.stderr)
             return 1
-        if args.expect and fields != parse_report(_bounded(args.expect)):
+        if args.expect_result is not None and fields["Result"] != expected.removesuffix("\n"):
+            print("xp: withheld on result mismatch", file=sys.stderr)
+            return 1
+        if args.expect is not None and fields != parse_report(expected):
             print("xp: withheld on host record mismatch", file=sys.stderr)
             return 1
     except (ValueError, Stop):
         print("xp: withheld malformed, oversized or inconsistent report", file=sys.stderr)
         return 1
     except OSError:
-        print("xp: report or host record unreadable", file=sys.stderr)
+        print("xp: unreadable report or missing, unreadable or non-independent host file", file=sys.stderr)
         return 2
     sys.stdout.buffer.write((text.removesuffix("\n") + "\n").encode("utf-8"))
     return 0
@@ -83,7 +101,9 @@ def main(argv=None):
     check.add_argument("--report",action="store_true",help="Require four report lines")
     guard=sub.add_parser("enforce",help="Release only a complete passing report")
     guard.add_argument("file",nargs="?",default="-")
-    guard.add_argument("--expect",help="Compare against a separate trusted host report")
+    comparison=guard.add_mutually_exclusive_group()
+    comparison.add_argument("--expect-result",help="Require the exact one-line result in a host file")
+    comparison.add_argument("--expect",help="Compare against a separate trusted host report")
     guard.add_argument("--high-stakes",action="store_true",help="Require host record and explicit uncertainty")
     sub.add_parser("test",help="Check the installed language policy and injection")
     count=sub.add_parser("count",help="Measure rule texts with optional count dependencies")

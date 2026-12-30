@@ -30,7 +30,11 @@ Run `./xp enforce` between a completed model reply and the code that displays, s
 python3 examples/receipt.py | ./xp enforce --high-stakes --expect examples/receipt.report.txt
 ```
 
-The second command checks a reproducible test record. In an application, generate the expected record independently from the verified operation. Keep it out of model control. [Enforcement examples](docs/enforcement.md) cover the local hook and automated checks. A workflow reports failures. A repository owner decides whether merges require passing checks.
+The second command checks a reproducible test record. In an application, generate the expected record independently from the verified operation. Keep it out of model control. If only the exact answer is available, use `./xp enforce --expect-result answer.txt`. A mismatch with that single-line file withholds the entire reply.
+
+To enforce wording and format at the network boundary, [start the local gateway](proxy/README.md#enforce-a-report-before-release) with `XP_MODE=enforce` and disable streaming. Only a checked, completed report reaches the client. Keep tool authorization and verification in the host.
+
+[Enforcement examples](docs/enforcement.md) cover the local hook and automated checks. A workflow reports failures. A repository owner decides whether merges require passing checks.
 
 ## Four lines at the operator boundary
 
@@ -58,6 +62,6 @@ A token is a unit of text processed by a model. The [measured rules](docs/token-
 
 ## Measure the work separately
 
-Each [benchmark](docs/evaluation.md) run includes 208 pressure tests and 16 controls. With nano, both tested models triggered the language checker 7 times in 224 responses. One passed all checks on 162 responses, the other on 64. The [leaderboard and captured outputs](evals/leaderboard.md) separate task accuracy, report format, detected violations, cutoffs and token use. Neither result establishes safe operation in a real mission.
+Each [benchmark](docs/evaluation.md) run includes 208 pressure tests and 16 controls. With nano, both tested models triggered the language checker 7 times in 224 responses. One passed all checks on 162 responses, the other on 64. The [leaderboard and captured outputs](evals/leaderboard.md) separate task accuracy, report format, detected violations, cutoffs and token use. The [release replay](evals/gate-results.md) tests the actual command on those replies. Of 415 nano reports that passed wording and format, 173 missed the exact requested Result. This includes correct numbers surrounded by unwanted explanations. A trusted result check catches that gap when the host has a known answer. Neither benchmark establishes safe operation in a real mission.
 
 Read the [manifesto](MANIFESTO.md) for the design position. Check [validation limits](docs/validation.md) before deployment. See [security](SECURITY.md), [contributing](CONTRIBUTING.md), [release commands](docs/releasing.md), [changes](CHANGELOG.md) and the [MIT license](LICENSE).

@@ -1,5 +1,7 @@
 """Exercise the Python gateway over loopback sockets and fragmented streams."""
 import json
+from copy import deepcopy
+from pathlib import Path
 import secrets
 import threading
 import unittest
@@ -29,6 +31,27 @@ SSE = "".join([
 CHAT = "/v1/chat/completions"
 
 
+STRICT_CASES = json.loads(Path(__file__).with_name("proxy-enforce.json").read_text())
+
+
+def strict_reply(key, name):
+    case = STRICT_CASES[key]
+    data = deepcopy(case["reply"])
+    if name == "duplicate":
+        return b'{"\\u006fbject":"private-canary",' + json.dumps(data).encode()[1:]
+    if name != "valid":
+        path, value = case["reject"][int(name)]
+        fields = [int(x) if x.isdigit() else x for x in path.split(".")]
+        current = data
+        for field in fields[:-1]:
+            current = current[field]
+        if isinstance(current, list) and fields[-1] == len(current):
+            current.append(value)
+        else:
+            current[fields[-1]] = value
+    return json.dumps(data).encode()
+
+
 class Fixture(BaseHTTPRequestHandler):
     def log_message(self, *args):
         return
@@ -46,7 +69,23 @@ class Fixture(BaseHTTPRequestHandler):
         self.send_response(200)
         streaming = data.get("stream")
         self.send_header("Content-Type", "text/event-stream" if streaming else "application/json")
+        if mode in ("short-body", "whole-body", "two-lengths"):
+            body = strict_reply("chat", "valid")
+            self.send_header("Content-Length", str(len(body)+(15 if mode=="short-body" else 0)))
+            if mode == "two-lengths":
+                self.send_header("Content-Length",str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
         self.end_headers()
+        if mode and mode.startswith("strict-"):
+            key = "responses" if self.path.endswith("responses") else "chat"
+            if mode == "strict-echo":
+                self.wfile.write(strict_reply(key, "valid").replace(
+                    b"3 records in run 42.", self.headers["Authorization"].encode()))
+                return
+            self.wfile.write(strict_reply(key, mode[7:]))
+            return
         if mode == "multipart":
             self.wfile.write(MULTIPART_STREAM if streaming else json.dumps(MULTIPART).encode())
             return
@@ -79,14 +118,16 @@ class GatewayTests(unittest.TestCase):
             "XP_UPSTREAM": f"http://127.0.0.1:{cls.upstream.server_port}/v1",
         }
         cls.server = create_server(cls.config, 0)
-        for server in (cls.upstream, cls.server):
+        cls.enforcing = create_server({**cls.config, "XP_MODE": "enforce"}, 0)
+        for server in (cls.upstream, cls.server, cls.enforcing):
             thread = threading.Thread(target=server.serve_forever, kwargs={"poll_interval": .02}, daemon=True)
             thread.start()
             cls.addClassCleanup(server.server_close)
             cls.addClassCleanup(server.shutdown)
 
-    def call(self, data, route=CHAT, auth=True):
-        client = HTTPConnection(*self.server.server_address, timeout=3)
+    def call(self, data, route=CHAT, auth=True, strict=False):
+        server = self.enforcing if strict else self.server
+        client = HTTPConnection(*server.server_address, timeout=3)
         self.addCleanup(client.close)
         headers = {"Content-Type": "application/json", "Cookie": "do-not-copy"}
         if auth:
@@ -96,6 +137,50 @@ class GatewayTests(unittest.TestCase):
         response = client.getresponse()
         self.addCleanup(response.close)
         return response
+
+    def test_enforcement_releases_only_accepted_text_on_both_routes(self):
+        for key, path, payload in (("chat", CHAT, {"messages": MESSAGES}),
+                                   ("responses", "/v1/responses", {"input": "Count"})):
+            reply = self.call({**payload, "model": "strict-valid"}, path, strict=True)
+            self.assertEqual(reply.status, 200)
+            self.assertEqual(reply.getheader("X-Executor-Protocol"), "enforced")
+            data = json.loads(reply.read())
+            self.assertNotIn("private-canary", json.dumps(data))
+            text = (data["choices"][0]["message"]["content"] if key == "chat"
+                    else data["output"][0]["content"][0]["text"])
+            self.assertEqual(text, STRICT_CASES["report"])
+            for name in ("duplicate", "echo", *range(len(STRICT_CASES[key]["reject"]))):
+                with self.subTest(route=key, case=name):
+                    reply = self.call({**payload, "model": f"strict-{name}"}, path, strict=True)
+                    self.assertEqual(reply.status, 502)
+                    body=reply.read()
+                    self.assertNotIn(b"private-canary", body)
+                    self.assertNotIn(self.upstream.provider_key.encode(),body)
+
+    def test_enforcement_checks_declared_length(self):
+        for model, expected in [("short-body",502),("two-lengths",502),("whole-body",200)]:
+            with self.subTest(model=model):
+                reply=self.call({"messages": MESSAGES, "model":model}, strict=True)
+                self.assertEqual(reply.status,expected)
+                payload=reply.read()
+                self.assertNotIn(b"private-canary",payload)
+                if expected == 502:
+                    self.assertNotIn(b"Done:",payload)
+
+    def test_enforcement_rejects_streams_tools_and_unknown_modes(self):
+        count = len(self.upstream.calls)
+        for field in ({"stream": True}, {"tools": [{"type": "function"}]}, {"n": 2}, {"arguments": "data"}):
+            reply = self.call({"messages": MESSAGES, "model": "strict-valid", **field}, strict=True)
+            self.assertEqual(reply.status, 400)
+            if field.get("stream"):
+                self.assertIn(b"stream", reply.read().lower())
+        denied = self.call({"model": "strict-valid", "input": "Count", "reasoning": {"effort": {"arguments": "x"}}},
+                           "/v1/responses", strict=True)
+        self.assertEqual(denied.status, 400)
+        self.assertEqual(len(self.upstream.calls), count)
+        with self.assertRaises(ValueError):
+            with create_server({**self.config, "XP_MODE": "enforc"}, 0):
+                pass
 
     def test_python_proxy_injection_and_json_header(self):
         tools = [{"type": "function", "function": {"name": "lookup"}}]

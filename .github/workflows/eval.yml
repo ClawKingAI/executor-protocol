@@ -5,7 +5,7 @@ permissions:
 jobs:
   replay:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
         with:
@@ -21,3 +21,6 @@ jobs:
           python3 -m evals.benchmark score evals/runs/*.jsonl > "$RUNNER_TEMP/replay.md"
           diff -u evals/leaderboard.md "$RUNNER_TEMP/replay.md"
           head -n 14 "$RUNNER_TEMP/replay.md" >> "$GITHUB_STEP_SUMMARY"
+          python3 -m evals.gate_replay > "$RUNNER_TEMP/gate-results.md"
+          diff -u evals/gate-results.md "$RUNNER_TEMP/gate-results.md"
+          cat "$RUNNER_TEMP/gate-results.md" >> "$GITHUB_STEP_SUMMARY"

@@ -11,7 +11,16 @@ A token is a unit of text a model processes. Adding instructions to a model requ
 sed 's/2 lines/9 lines/' examples/valid.report.txt | ./xp enforce --expect examples/valid.report.txt
 ```
 
-The second command must exit 1 without printing a report. The reference file is a fixture for this demonstration. In production, have a separate trusted component create the expected four fields from verified evidence about this specific operation. Restrict its file permissions and lifetime. Never populate the reference with the candidate answer. The comparison checks all four fields. The optional `--high-stakes` mode also requires an explicit reference and the stricter format.
+The second command must exit 1 without printing a report. The reference file is a fixture for this demonstration. In production, have a separate trusted component create the expected four fields from verified evidence about this specific operation. Restrict its file permissions and lifetime. Never populate the reference with the candidate answer. Empty reference settings, non-regular references and files with the same identity as the input are rejected. This cannot detect a copy of the candidate or establish who wrote the file. Restrict write access to the trusted verifier. The comparison checks all four fields. The optional `--high-stakes` mode also requires an explicit reference and the stricter format.
+
+If the host can verify only the Result, use `--expect-result` with one line of independently observed text. For example, check a command that must return a specific count. This mode compares the entire Result field, including units and spacing. It leaves other statements in Done, Blocked and Needed unverified. Use a complete record for high-stakes operations.
+
+```sh
+record=$(mktemp)
+printf '%s\n' '2 lines in readback-42' > "$record"
+./xp enforce --expect-result "$record" examples/valid.report.txt
+rm -f "$record"
+```
 
 This Python example accepts a completed response in memory. Pass only the returned value to the user interface. The caller supplies a fixed trusted executable path, an independently generated expected report and candidate bytes. A timeout or any nonzero exit must stop delivery.
 
@@ -72,7 +81,7 @@ git config --local core.hooksPath .githooks
 python3 scripts/lint_repo.py --staged
 ```
 
-The hook checks the staged contents of Markdown, instructions.txt and reports ending in .report.txt or .report.json. Existing hooks should be merged deliberately. The corpus and response captures intentionally contain banned phrases. Code fixtures are checked by tests. A developer can bypass local hooks, so the same release checks run in continuous integration, the automated build on a push or pull request.
+The hook checks staged Markdown, .mdc and .rules files, instructions.txt and reports ending in .report.txt or .report.json. It examines Python comments and documentation strings, plus comment lines in shell, JavaScript, Kotlin and Swift source. Comments after code on the same line can escape the line-based checks. Existing hooks should be merged deliberately. The corpus and response captures intentionally contain banned phrases. Code fixtures are checked by tests. A developer can bypass local hooks, so the same release checks run in continuous integration, the automated build on a push or pull request.
 
 ## Reusable action
 
