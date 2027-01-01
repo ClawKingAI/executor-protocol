@@ -1,0 +1,3 @@
+name: "executor-protocol"
+version: "0.1.0"
+description: "Four-line reports, local checks and verified outcomes for tool-connected models."

@@ -1,0 +1,8 @@
+{
+  "name": "executor-protocol",
+  "description": "Four-line reports, local checks and verified outcomes for tool-connected models.",
+  "version": "0.1.0",
+  "repository": "https://github.com/ClawKingAI/executor-protocol",
+  "license": "MIT",
+  "skills": "./skills/"
+}

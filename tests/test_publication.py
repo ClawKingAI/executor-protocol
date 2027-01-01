@@ -29,8 +29,19 @@ class Publications(unittest.TestCase):
                 if link.startswith(("https://", "http://", "mailto:", "#")):
                     continue
                 with self.subTest(file=path.name, link=link):
-                    file = (path.parent / unquote(link.split("#")[0])).resolve()
-                    self.assertTrue(file.is_relative_to(ROOT) and file.exists(), str(file))
+                    raw = unquote(link.split("#")[0])
+                    candidates = [(path.parent / raw).resolve()]
+                    # Adapter snapshots keep links relative to the original native location.
+                    parts = path.relative_to(ROOT).parts
+                    if parts and parts[0] == "adapters":
+                        snapshot = path.relative_to(ROOT).as_posix()
+                        if snapshot in ("adapters/codex/AGENTS.md", "adapters/openclaw/AGENTS.md",
+                                        "adapters/zed/AGENTS.md"):
+                            candidates.append((ROOT / raw).resolve())
+                        elif len(parts) > 2:
+                            candidates.append((ROOT.joinpath(*parts[2:]).parent / raw).resolve())
+                    self.assertTrue(any(file.is_relative_to(ROOT) and file.exists()
+                                        for file in candidates), str(candidates[0]))
 
     def test_registry_metadata(self):
         npm, mcp, registry = [json.loads((ROOT / path).read_text()) for path in
