@@ -1,0 +1,14 @@
+{
+  "name": "executor-protocol",
+  "description": "Short rules, local checks and verified four-line reports for tool-connected models.",
+  "version": "0.1.0",
+  "contextFileName": "GEMINI.md",
+  "mcpServers": {
+    "executor": {
+      "command": "node",
+      "args": [
+        "${extensionPath}/mcp-server/stdio.mjs"
+      ]
+    }
+  }
+}

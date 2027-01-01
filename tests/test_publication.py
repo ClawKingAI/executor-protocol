@@ -29,8 +29,18 @@ class Publications(unittest.TestCase):
                 if link.startswith(("https://", "http://", "mailto:", "#")):
                     continue
                 with self.subTest(file=path.name, link=link):
-                    file = (path.parent / unquote(link.split("#")[0])).resolve()
-                    self.assertTrue(file.is_relative_to(ROOT) and file.exists(), str(file))
+                    relative = unquote(link.split("#")[0])
+                    bases = [path.parent]
+                    parts = path.relative_to(ROOT).parts
+                    if parts[:1] == ("adapters",) and path.name == "AGENTS.md" and parts[1] in {"codex", "openclaw", "zed"}:
+                        bases.append(ROOT)
+                    elif parts[:1] == ("adapters",) and len(parts) > 2:
+                        bases.append(ROOT.joinpath(*parts[2:]).parent)
+                    resolved = [(base / relative).resolve() for base in bases]
+                    self.assertTrue(
+                        any(file.is_relative_to(ROOT) and file.exists() for file in resolved),
+                        str(resolved[0]),
+                    )
 
     def test_registry_metadata(self):
         npm, mcp, registry = [json.loads((ROOT / path).read_text()) for path in
