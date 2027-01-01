@@ -1,0 +1,14 @@
+{
+  "name": "executor-protocol",
+  "title": "Executor Protocol",
+  "description": "Four-line reports, local checks and verified outcomes for tool-connected models.",
+  "version": "0.1.0",
+  "repository": "https://github.com/ClawKingAI/executor-protocol",
+  "owner": "ClawKingAI",
+  "license": "MIT",
+  "discover_skills": true,
+  "skills": [
+    "adapters/claude-skills/SKILL.md",
+    "skills/repo-guide/SKILL.md"
+  ]
+}
