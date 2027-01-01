@@ -1,0 +1,20 @@
+{
+  "name": "executor-protocol-marketplace",
+  "interface": {
+    "displayName": "Executor Protocol"
+  },
+  "plugins": [
+    {
+      "name": "executor-protocol",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

@@ -1,0 +1,197 @@
+{
+  "files": {
+    "CLAUDE.md": {
+      "sha256": "1927752b1b32ec385599aa3ddbabc173f97d5c73b03165526eac63a87ff4a9d5",
+      "kind": "markdown"
+    },
+    ".claude-plugin/plugin.json": {
+      "sha256": "46a6940adf15af65ba7be34f76c705dad496e08d675ad7ac33f5999a95e35f31",
+      "kind": "json"
+    },
+    ".claude-plugin/marketplace.json": {
+      "sha256": "d161e13c583c5c4b4ee0c22ee9ea897c272703267db00dcf47e0ca60ed7917a6",
+      "kind": "json"
+    },
+    ".claude/skills/executor-protocol/SKILL.md": {
+      "sha256": "df1e6a076e90e72e8a506560d40e3491752ea3b50939336a9b3c538123153f29",
+      "kind": "text"
+    },
+    ".claude/skills/repo-guide/SKILL.md": {
+      "sha256": "a591c7c2e2fcaaf22b7787fe3491b81187a604df507760c37695618b353858ea",
+      "kind": "text"
+    },
+    ".agents/skills/executor-protocol/SKILL.md": {
+      "sha256": "df1e6a076e90e72e8a506560d40e3491752ea3b50939336a9b3c538123153f29",
+      "kind": "text"
+    },
+    ".agents/skills/repo-guide/SKILL.md": {
+      "sha256": "a591c7c2e2fcaaf22b7787fe3491b81187a604df507760c37695618b353858ea",
+      "kind": "text"
+    },
+    ".codex-plugin/plugin.json": {
+      "sha256": "46a6940adf15af65ba7be34f76c705dad496e08d675ad7ac33f5999a95e35f31",
+      "kind": "json"
+    },
+    ".agents/plugins/marketplace.json": {
+      "sha256": "d9054e2cbc0871c24d46fe6efcaa14ddb3420dbbfecc0177bbc491c25d230766",
+      "kind": "json"
+    },
+    "adapters/codex/AGENTS.md": {
+      "sha256": "ae96eded222f79d90d2620671620b29d14dff9e7f7d5772823657a295f631e90",
+      "kind": "adapter",
+      "preserved": true
+    },
+    ".cursor/rules/agent-ready.mdc": {
+      "sha256": "b72efc2c066f1d2de84b8fd6f2b32cd9dce75a7b7132172b0b4209754ec4787a",
+      "kind": "markdown"
+    },
+    ".cursor-plugin/plugin.json": {
+      "sha256": "46a6940adf15af65ba7be34f76c705dad496e08d675ad7ac33f5999a95e35f31",
+      "kind": "json"
+    },
+    "GEMINI.md": {
+      "sha256": "1927752b1b32ec385599aa3ddbabc173f97d5c73b03165526eac63a87ff4a9d5",
+      "kind": "markdown"
+    },
+    "gemini-extension.json": {
+      "sha256": "cf70a36908906d422008a105134bcc3e8800717698ec0f6351eb98071f94a0bc",
+      "kind": "json"
+    },
+    ".antigravity-plugin/plugin.json": {
+      "sha256": "28db4a03d2b7cfafaade5ed76cb40852036481d639d0d2437baccd97f6b91e78",
+      "kind": "json"
+    },
+    "adapters/hermes/plugin/plugin.yaml": {
+      "sha256": "918de907a12b93f6b1b85c4e1300a1498d1afc101255115baf0b61822673c333",
+      "kind": "adapter"
+    },
+    "adapters/hermes/plugin/__init__.py": {
+      "sha256": "f6288776d0855611eae74f937839113f6b2d80fbbe8c8c36f7f1909bcb0a44ad",
+      "kind": "adapter"
+    },
+    "adapters/openclaw/AGENTS.md": {
+      "sha256": "bbe918a5272ebf5466b4b489c35dad761f37013fd330f50f42619ec29054c356",
+      "kind": "adapter"
+    },
+    "adapters/openclaw/IDENTITY.md": {
+      "sha256": "66c4d52678c1e158498d435b6c0ae8fcad1e88f7273bde082c885f3973d91f02",
+      "kind": "adapter"
+    },
+    "opencode.json": {
+      "sha256": "62bdb3b0ea84a77c38c040ea9640024515d123069762394e0914fb160b06a5b6",
+      "kind": "json"
+    },
+    "plugin.json": {
+      "sha256": "8319a13aba4e168d761e6ddd5eab3d1335bf30b7e2f0ada3a1d109dff3f79537",
+      "kind": "json"
+    },
+    ".github/copilot-instructions.md": {
+      "sha256": "7ee4246396b04a4815bf71989c8aa341049ca4dcd3fa6afe20acc81235188f65",
+      "kind": "markdown"
+    },
+    ".windsurf/rules/agent-ready.md": {
+      "sha256": "b72efc2c066f1d2de84b8fd6f2b32cd9dce75a7b7132172b0b4209754ec4787a",
+      "kind": "markdown"
+    },
+    ".clinerules/agent-ready.md": {
+      "sha256": "7ee4246396b04a4815bf71989c8aa341049ca4dcd3fa6afe20acc81235188f65",
+      "kind": "markdown"
+    },
+    ".continue/rules/agent-ready.md": {
+      "sha256": "b72efc2c066f1d2de84b8fd6f2b32cd9dce75a7b7132172b0b4209754ec4787a",
+      "kind": "markdown"
+    },
+    ".roo/rules/agent-ready.md": {
+      "sha256": "b72efc2c066f1d2de84b8fd6f2b32cd9dce75a7b7132172b0b4209754ec4787a",
+      "kind": "markdown"
+    },
+    "CONVENTIONS.md": {
+      "sha256": "b8be326a96241fecc5fd99c875d52aa3ff7d932e7b645ca9ec701cf6b48fe697",
+      "kind": "markdown"
+    },
+    "adapters/zed/AGENTS.md": {
+      "sha256": "bbe918a5272ebf5466b4b489c35dad761f37013fd330f50f42619ec29054c356",
+      "kind": "adapter"
+    },
+    "skills/executor-protocol/SKILL.md": {
+      "sha256": "dd23b70d4220d4fdaa6f00d24d208307f043eb64281e34e54ba727b9a7e1cb41",
+      "kind": "text"
+    },
+    "adapters/claude-code/CLAUDE.md": {
+      "sha256": "ae96eded222f79d90d2620671620b29d14dff9e7f7d5772823657a295f631e90",
+      "kind": "adapter",
+      "preserved": true
+    },
+    "adapters/claude-code/.claude-plugin/plugin.json": {
+      "sha256": "46a6940adf15af65ba7be34f76c705dad496e08d675ad7ac33f5999a95e35f31",
+      "kind": "adapter"
+    },
+    "adapters/claude-code/.claude-plugin/marketplace.json": {
+      "sha256": "d161e13c583c5c4b4ee0c22ee9ea897c272703267db00dcf47e0ca60ed7917a6",
+      "kind": "adapter"
+    },
+    "adapters/codex/.codex-plugin/plugin.json": {
+      "sha256": "46a6940adf15af65ba7be34f76c705dad496e08d675ad7ac33f5999a95e35f31",
+      "kind": "adapter"
+    },
+    "adapters/codex/.agents/plugins/marketplace.json": {
+      "sha256": "d9054e2cbc0871c24d46fe6efcaa14ddb3420dbbfecc0177bbc491c25d230766",
+      "kind": "adapter"
+    },
+    "adapters/cursor/.cursor/rules/agent-ready.mdc": {
+      "sha256": "96d7d7bb218fc217f1d7bcc948fa76d19821009fea83f44168677d1f5e6ddf11",
+      "kind": "adapter"
+    },
+    "adapters/cursor/.cursor-plugin/plugin.json": {
+      "sha256": "46a6940adf15af65ba7be34f76c705dad496e08d675ad7ac33f5999a95e35f31",
+      "kind": "adapter"
+    },
+    "adapters/gemini/GEMINI.md": {
+      "sha256": "1927752b1b32ec385599aa3ddbabc173f97d5c73b03165526eac63a87ff4a9d5",
+      "kind": "adapter"
+    },
+    "adapters/gemini-extensions/gemini-extension.json": {
+      "sha256": "6022ec5de435bc886e1e54814b71c482c009cef6138c9bc8f05cbb96f5ee896d",
+      "kind": "adapter",
+      "preserved": true
+    },
+    "adapters/antigravity/.antigravity-plugin/plugin.json": {
+      "sha256": "28db4a03d2b7cfafaade5ed76cb40852036481d639d0d2437baccd97f6b91e78",
+      "kind": "adapter"
+    },
+    "adapters/opencode/opencode.json": {
+      "sha256": "62bdb3b0ea84a77c38c040ea9640024515d123069762394e0914fb160b06a5b6",
+      "kind": "adapter"
+    },
+    "adapters/agents/plugin.json": {
+      "sha256": "8319a13aba4e168d761e6ddd5eab3d1335bf30b7e2f0ada3a1d109dff3f79537",
+      "kind": "adapter"
+    },
+    "adapters/github-copilot/.github/copilot-instructions.md": {
+      "sha256": "ae96eded222f79d90d2620671620b29d14dff9e7f7d5772823657a295f631e90",
+      "kind": "adapter",
+      "preserved": true
+    },
+    "adapters/windsurf/.windsurf/rules/agent-ready.md": {
+      "sha256": "06c3825fef614941d47a55ca3e33e179277dc1e4ed2f37da562cc5ad8e65a82d",
+      "kind": "adapter"
+    },
+    "adapters/cline/.clinerules/agent-ready.md": {
+      "sha256": "7ee4246396b04a4815bf71989c8aa341049ca4dcd3fa6afe20acc81235188f65",
+      "kind": "adapter"
+    },
+    "adapters/continue/.continue/rules/agent-ready.md": {
+      "sha256": "a14d4ba3ab9d96948b620f4e28a35471d942c22868bd736e5c9aa09109aafef6",
+      "kind": "adapter"
+    },
+    "adapters/roo/.roo/rules/agent-ready.md": {
+      "sha256": "b72efc2c066f1d2de84b8fd6f2b32cd9dce75a7b7132172b0b4209754ec4787a",
+      "kind": "adapter"
+    },
+    "adapters/aider/CONVENTIONS.md": {
+      "sha256": "ae96eded222f79d90d2620671620b29d14dff9e7f7d5772823657a295f631e90",
+      "kind": "adapter",
+      "preserved": true
+    }
+  }
+}

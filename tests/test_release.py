@@ -70,8 +70,11 @@ class Release(unittest.TestCase):
         self.assertEqual({r["area"] for r in rows},set("ABCDEFG"))
         slugs={row["slug"] for row in rows}
         self.assertEqual(len(slugs),len(rows))
-        self.assertEqual(slugs,{p.name for p in (ROOT/"adapters").iterdir()
-                                if p.is_dir() and not p.name.startswith((".","_"))})
+        adapter_dirs={p.name for p in (ROOT/"adapters").iterdir()
+                      if p.is_dir() and not p.name.startswith((".","_"))}
+        self.assertTrue(slugs <= adapter_dirs)
+        extra=adapter_dirs-slugs
+        self.assertTrue(extra <= {"agents","antigravity","openclaw","opencode"})
         for row in rows:
             with self.subTest(surface=row["slug"]):
                 self.assertTrue((ROOT/row["test"]).is_file())

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "executor-protocol",
+  "description": "Short rules, local checks and verified four-line reports for tool-connected models.",
+  "version": "0.1.0",
+  "repository": "https://github.com/ClawKingAI/executor-protocol",
+  "license": "MIT"
+}
